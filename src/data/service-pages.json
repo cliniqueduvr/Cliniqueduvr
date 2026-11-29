@@ -81,16 +81,16 @@
       "navLabel": "Modification & aménagement",
       "icon": "fas fa-sliders",
       "serviceType": "Modification, amélioration, autonomie énergétique et aménagement de VR",
-      "seoTitle": "Modification de VR au Canada | Solaire, lithium et aménagement",
-      "seoDescription": "Modification et aménagement de VR au Canada: projets sur mesure en atelier à Gatineau pour solaire, lithium, Victron, Bluetti, autonomie, confort et intérieur.",
+      "seoTitle": "Modification de VR à Gatineau | Solaire, lithium et aménagement",
+      "seoDescription": "Modification et aménagement de VR à Gatineau: projets sur mesure en atelier pour solaire, lithium, Victron, Bluetti, autonomie, confort et intérieur.",
       "eyebrow": "Solaire, lithium, autonomie et projets sur mesure",
-      "opening": "Clinique du VR réalise des projets de <strong>modification de VR au Canada</strong>, d'<strong>aménagement intérieur</strong> et d'<strong>autonomie énergétique</strong>, avec cadrage à distance et travaux en atelier à Gatineau selon le mandat.",
+      "opening": "Clinique du VR réalise des projets de <strong>modification de VR à Gatineau</strong>, d'<strong>aménagement intérieur</strong> et d'<strong>autonomie énergétique</strong>, avec cadrage à distance et travaux en atelier à Gatineau selon le mandat.",
       "lead": "Solaire, lithium, Victron Energy, Bluetti, MPPT, onduleurs, chargeurs, Shore Power, chauffage diesel, chauffe-eau, MaxxAir, climatisation, plomberie, mobilier, rangement, lits, cuisines et projets sur mesure.",
       "intro": "Chaque projet commence par votre usage réel: camping autonome, longs voyages au Canada, confort 4 saisons, ajout d'équipements, meilleure organisation intérieure ou mise à niveau d'un système existant.",
       "heroPromise": "Parlez-nous de votre projet pour obtenir une solution plus autonome, plus confortable et mieux adaptée à votre VR.",
-      "detailIntro": "Une bonne modification de VR doit respecter la structure, l'électricité, la plomberie, l'étanchéité, l'accès aux composantes, le poids et l'équilibre du véhicule. Nous pouvons cadrer des projets provenant de partout au Canada, puis intégrer en atelier des panneaux solaires, batteries lithium, produits Victron Energy et Bluetti, contrôleurs MPPT, onduleurs, chargeurs, Shore Power, recharge par alternateur, chauffage diesel, chauffe-eau, MaxxAir, climatisation, mobilier, rangement, lits, cuisines et autres améliorations selon le projet.",
+      "detailIntro": "Une bonne modification de VR doit respecter la structure, l'électricité, la plomberie, l'étanchéité, l'accès aux composantes, le poids et l'équilibre du véhicule. Nous pouvons cadrer votre projet avant le rendez-vous, puis intégrer en atelier des panneaux solaires, batteries lithium, produits Victron Energy et Bluetti, contrôleurs MPPT, onduleurs, chargeurs, Shore Power, recharge par alternateur, chauffage diesel, chauffe-eau, MaxxAir, climatisation, mobilier, rangement, lits, cuisines et autres améliorations selon le projet.",
       "highlights": [
-        "Projets Canada",
+        "Projets sur mesure",
         "Solaire et lithium",
         "Produits Victron Energy et Bluetti",
         "Aménagement intérieur",
@@ -162,7 +162,7 @@
         "Votre intérieur manque de rangement, de confort ou de fonctionnalité",
         "Vous préparez un projet de voyage prolongé, autonome ou 4 saisons",
         "Vous voulez améliorer un système existant plutôt que tout recommencer",
-        "Vous êtes ailleurs au Canada et pouvez planifier un projet en atelier à Gatineau"
+        "Vous souhaitez planifier un projet sur mesure à notre atelier de Gatineau"
       ],
       "processIntro": "Nous validons d'abord l'objectif, le véhicule, les contraintes techniques, les composantes existantes, le niveau d'autonomie souhaité et le budget approximatif avant de recommander une solution.",
       "process": [
@@ -208,8 +208,8 @@
           "answer": "Non. Un projet peut être progressif. Nous pouvons prioriser les travaux les plus utiles d'abord, par exemple l'énergie, la recharge, le chauffage, la ventilation ou l'aménagement intérieur."
         },
         {
-          "question": "Acceptez-vous des projets de modification venant de partout au Canada?",
-          "answer": "Oui. Les projets de modification, solaire, lithium, autonomie ou aménagement peuvent être cadrés à distance pour des clients de partout au Canada. Les travaux sont ensuite planifiés selon la faisabilité, le véhicule, le calendrier et la possibilité d'amener le VR à notre atelier de Gatineau."
+          "question": "Acceptez-vous des projets de modification avant un rendez-vous en atelier?",
+          "answer": "Oui. Les projets de modification, solaire, lithium, autonomie ou aménagement peuvent être cadrés à distance avant un rendez-vous à notre atelier. Les travaux sont ensuite planifiés selon la faisabilité, le véhicule, le calendrier et la possibilité d'amener le VR à notre atelier de Gatineau."
         }
       ]
     },
@@ -221,8 +221,8 @@
       "navLabel": "Solaire & lithium",
       "icon": "fas fa-solar-panel",
       "serviceType": "Installation, fourniture et distribution de solutions solaires pour VR",
-      "seoTitle": "Installation solaire VR au Canada | Batteries lithium, Victron et Bluetti",
-      "seoDescription": "Installation solaire et batteries lithium pour VR au Canada avec atelier à Gatineau: Victron, Bluetti, MPPT, onduleurs, DC-DC, Shore Power et monitoring.",
+      "seoTitle": "Installation solaire VR à Gatineau | Batteries lithium, Victron et Bluetti",
+      "seoDescription": "Installation solaire et batteries lithium pour VR à notre atelier de Gatineau: Victron, Bluetti, MPPT, onduleurs, DC-DC, Shore Power et monitoring.",
       "eyebrow": "Solaire VR, autonomie et énergie",
       "opening": "Installation et fourniture de systèmes solaires pour VR avec <strong>produits Victron Energy</strong> et <strong>Bluetti</strong>.",
       "lead": "Victron Energy, Bluetti, MPPT, batteries lithium, onduleurs, panneaux solaires, DC-DC, recharge par alternateur, Shore Power, monitoring et mise à niveau de systèmes existants.",
@@ -769,85 +769,51 @@
     {
       "slug": "esthetique-polissage-cirage",
       "alternateSlug": "aesthetics-polishing-waxing",
-      "title": "Esthétique, polissage et cirage de VR",
-      "h1": "Esthétique, polissage et cirage de VR à Gatineau",
+      "title": "Esthétique, PPF et nano céramique pour autos, VR et camions",
+      "h1": "PPF, nano céramique et polissage à Gatineau",
       "navLabel": "Esthétique",
       "icon": "fas fa-spray-can-sparkles",
-      "serviceType": "Esthétique, polissage et cirage de VR",
-      "seoTitle": "Esthétique, polissage et cirage de VR à Gatineau",
-      "seoDescription": "Service d'esthétique de VR à Gatineau: lavage détaillé, polissage, cirage, protection de finition et remise en valeur extérieure selon l'état du véhicule.",
-      "eyebrow": "Finition et protection de VR",
-      "opening": "Clinique du VR offre un service d'<strong>esthétique, polissage et cirage de VR</strong> pour remettre en valeur l'apparence extérieure du véhicule et protéger la finition. Le travail est adapté à l'état réel de la surface, au type de revêtement et au niveau de correction souhaité.",
-      "lead": "Nous pouvons prendre en charge le <strong>lavage détaillé</strong>, le <strong>polissage</strong>, le <strong>cirage</strong> et la protection de finition pour aider votre VR à retrouver un aspect plus propre, plus uniforme et mieux entretenu.",
-      "intro": "Avant de choisir le bon niveau de travail, nous évaluons l'état visible de la carrosserie, l'oxydation, les traces, les surfaces sensibles et les zones qui demandent une attention particulière.",
-      "heroPromise": "Redonnez de l'éclat à votre VR avec un service d'<strong>esthétique, polissage et cirage</strong> réalisé en atelier.",
-      "detailIntro": "Le service d'esthétique vise à améliorer la présentation du VR et à protéger les surfaces exposées. Selon le véhicule, nous pouvons prioriser un nettoyage extérieur complet, un polissage pour raviver la finition, un cirage protecteur ou une combinaison de ces étapes.",
-      "highlights": [
-        "Lavage extérieur détaillé",
-        "Polissage de finition",
-        "Cirage protecteur",
-        "Remise en valeur avant saison ou vente"
-      ],
-      "proofTitle": "Une finition plus propre et mieux protégée",
-      "proofIntro": "Le niveau de résultat dépend de l'état de départ, mais l'objectif reste le même: améliorer l'apparence, uniformiser la finition et ajouter une protection adaptée.",
-      "proofStats": [
-        {
-          "value": "Éclat",
-          "label": "Surface extérieure remise en valeur"
-        },
-        {
-          "value": "Protection",
-          "label": "Cirage appliqué selon l'état de la finition"
-        },
-        {
-          "value": "Préparation",
-          "label": "Service utile avant la saison ou une mise en vente"
-        }
-      ],
-      "proofPoints": [
-        {
-          "title": "Aspect plus net",
-          "text": "Le lavage détaillé et le polissage aident à réduire l'apparence terne, les traces légères et l'accumulation de saleté."
-        },
-        {
-          "title": "Protection de finition",
-          "text": "Le cirage ajoute une couche protectrice qui facilite l'entretien et aide à préserver l'apparence extérieure."
-        },
-        {
-          "title": "Priorités claires",
-          "text": "Nous adaptons le travail aux surfaces du VR pour éviter de traiter toutes les zones comme si elles avaient le même besoin."
-        }
-      ],
+      "serviceType": "Esthétique pour roulottes, VR, autos, camions, camions lourds et camions de travail",
+      "seoTitle": "PPF, nano céramique et polissage à Gatineau | Auto, VR et camion",
+      "seoDescription": "PPF transparent ou de couleur, nano céramique et polissage pour roulottes, VR, autos, camions, camions lourds et camions de travail à Gatineau.",
+      "eyebrow": "Clinique du VR · Atelier de Gatineau",
+      "opening": "Services d’esthétique pour <strong>roulottes, VR, autos, camions, camions lourds et camions de travail</strong>.",
+      "lead": "Protégez les zones exposées avec une <strong>pellicule pare-pierre transparente ou de couleur</strong>, facilitez l’entretien avec un <strong>traitement nano céramique</strong> ou ravivez le fini avec un <strong>polissage</strong> adapté à votre véhicule.",
+      "intro": "",
+      "detailIntro": "L’état du fini et votre objectif guident la préparation et le choix du traitement.",
+      "highlights": [],
       "includedTitle": "Ce que le service peut inclure",
       "included": [
-        "Lavage extérieur détaillé du VR",
+        "Lavage extérieur détaillé du véhicule",
         "Décontamination légère des surfaces lorsque nécessaire",
         "Polissage pour raviver l'éclat et uniformiser la finition",
         "Cirage protecteur sur les surfaces compatibles",
+        "Pose de PPF transparent ou de couleur sur les zones retenues après évaluation",
+        "Application d’un traitement nano céramique sur les surfaces compatibles",
         "Nettoyage ciblé des zones visibles et difficiles d'accès",
         "Recommandations d'entretien après le service"
       ],
       "situationsTitle": "Quand demander un service d'esthétique",
       "situations": [
         "Avant le début de la saison de camping",
-        "Avant une mise en vente ou une présentation du VR",
+        "Avant une mise en vente ou une présentation du véhicule",
         "Quand la carrosserie semble terne, tachée ou oxydée",
         "Après une longue période d'entreposage ou d'utilisation intensive"
       ],
-      "processIntro": "Nous commençons par observer l'état extérieur du VR afin de choisir un niveau de service réaliste. Le travail peut ensuite combiner lavage, préparation, polissage et cirage selon les surfaces et le résultat recherché.",
+      "processIntro": "Nous examinons le fini et les surfaces à traiter avant de recommander un polissage, un traitement nano céramique ou une couverture PPF.",
       "process": [
-        "Discussion sur l'état du VR et le résultat souhaité",
+        "Discussion sur l’état du véhicule et le résultat souhaité",
         "Inspection visuelle des surfaces extérieures",
         "Lavage détaillé et préparation des zones à traiter",
-        "Polissage et cirage selon le niveau choisi",
+        "Polissage et application de la protection convenue selon les surfaces",
         "Retour sur l'entretien recommandé pour prolonger le résultat"
       ],
       "whyChooseTitle": "Pourquoi choisir Clinique du VR pour l'esthétique?",
-      "whyChooseIntro": "Un VR n'a pas les mêmes contraintes qu'une voiture: grandes surfaces, joints, accessoires, toits, finis variés et zones sensibles demandent une approche adaptée.",
+      "whyChooseIntro": "Le choix des travaux dépend du revêtement, de l’état des surfaces et de l’usage du véhicule, que ce soit pour les loisirs, les déplacements quotidiens ou le travail.",
       "whyChoose": [
         {
-          "title": "Approche adaptée aux VR",
-          "text": "Nous tenons compte des grandes surfaces, des accessoires extérieurs, des joints et des finis propres aux roulottes, motorisés et véhicules récréatifs."
+          "title": "Des travaux adaptés au véhicule",
+          "text": "Nous tenons compte des panneaux de roulotte, des surfaces peintes d’une auto et des zones de la cabine ou de la carrosserie exposées aux projections sur un camion."
         },
         {
           "title": "Service en atelier",
@@ -858,21 +824,78 @@
           "text": "Nous distinguons ce qui relève de l'esthétique, de l'usure normale ou d'une réparation à prévoir avant de promettre un résultat."
         }
       ],
-      "faqTitle": "Questions fréquentes sur l'esthétique de VR",
+      "faqTitle": "Questions fréquentes sur l’esthétique et la protection du véhicule",
       "faqs": [
+        {
+          "question": "Quelles zones de mon véhicule peuvent recevoir du PPF?",
+          "answer": "On évalue en priorité les surfaces exposées aux gravillons, comme le capot et l’avant d’une auto ou d’un camion, ou la façade d’une roulotte ou d’un VR. La couverture dépend du revêtement, de son état et de la forme des surfaces."
+        },
+        {
+          "question": "Quelle est la différence entre le PPF transparent et le PPF de couleur?",
+          "answer": "Les deux protègent les zones couvertes par la pellicule. Le PPF transparent laisse voir le fini d’origine, tandis que le PPF de couleur modifie l’apparence des surfaces couvertes."
+        },
+        {
+          "question": "Quel est l’avantage d’un traitement nano céramique?",
+          "answer": "Le traitement rend la surface hydrophobe, ce qui aide l’eau à perler et facilite le lavage. Pour les zones surtout exposées aux impacts de gravillons, le PPF offre une protection physique."
+        },
+        {
+          "question": "Quelle est la différence entre le cirage et le PPF?",
+          "answer": "Le cirage protège le fini et facilite l’entretien courant. Le PPF est une pellicule physique appliquée sur des zones ciblées pour aider à absorber les impacts de petits gravillons."
+        },
         {
           "question": "Le polissage enlève-t-il toutes les marques?",
           "answer": "Non. Le polissage peut améliorer l'apparence de certaines traces, d'une finition terne ou d'une oxydation légère, mais les dommages profonds, fissures, éclats ou problèmes de gelcoat peuvent nécessiter une réparation."
         },
         {
-          "question": "À quel moment faire cirer un VR?",
+          "question": "À quel moment faire cirer son véhicule?",
           "answer": "Le cirage est utile avant la saison, après un nettoyage approfondi ou avant une mise en vente. La fréquence dépend de l'exposition, de l'entreposage et de l'état de la finition."
         },
         {
           "question": "Faites-vous aussi la réparation de fibre de verre ou de gelcoat?",
           "answer": "Oui. Si l'esthétique révèle des fissures, impacts ou éclats, consultez aussi notre service de <a href=\"/services/reparation-fibre-verre-gelcoat/\">réparation fibre de verre et gelcoat</a>."
         }
-      ]
+      ],
+      "localServiceFocus": "Nous accueillons les clients de <strong>Gatineau et d’Ottawa</strong> à notre atelier de Gatineau. Nous évaluons le revêtement et l’accès aux surfaces avant de recommander les travaux.",
+      "contact": {
+        "title": "Parlons de votre projet d’esthétique",
+        "copy": "Indiquez le type, la marque et le modèle du véhicule, ainsi que les surfaces à raviver ou à protéger.",
+        "label": "Demander une soumission"
+      },
+      "offerings": {
+        "title": "Lavage, correction et protection extérieure",
+        "featured": {
+          "title": "Pellicule pare-pierre transparente (PPF)",
+          "text": "Ce film transparent aide à protéger les surfaces compatibles des éclats causés par les gravillons et des éraflures légères. Nous évaluons le revêtement et les zones les plus exposées, comme la façade avant, avant de proposer une couverture.",
+          "icon": "fas fa-shield-halved"
+        },
+        "items": [
+          {
+            "title": "Pellicule pare-pierre de couleur (PPF)",
+            "text": "Personnaliser l’apparence du véhicule tout en protégeant les zones couvertes contre les projections de la route. Les couleurs et les finis sont à discuter selon le projet.",
+            "icon": "fas fa-palette"
+          },
+          {
+            "title": "Traitement nano céramique",
+            "text": "Donner au fini un effet hydrophobe pour que l’eau perle et que le lavage soit plus facile. La préparation dépend de l’état du revêtement.",
+            "icon": "fas fa-droplet"
+          },
+          {
+            "title": "Polissage et correction de finition",
+            "text": "Raviver l’éclat et atténuer les marques superficielles ou l’oxydation légère, selon le revêtement.",
+            "icon": "fas fa-wand-magic-sparkles"
+          },
+          {
+            "title": "Lavage détaillé",
+            "text": "Retirer la saleté accumulée et préparer les surfaces pour mieux voir l’état du fini.",
+            "icon": "fas fa-droplet"
+          },
+          {
+            "title": "Cirage protecteur",
+            "text": "Ajouter une couche de protection sur un fini compatible et faciliter l’entretien courant.",
+            "icon": "fas fa-spray-can-sparkles"
+          }
+        ]
+      }
     },
     {
       "slug": "vente-achat",
@@ -883,7 +906,7 @@
       "icon": "fas fa-van-shuttle",
       "serviceType": "Vente et achat de VR",
       "seoTitle": "Vente et achat de VR à Gatineau | Inspection avant transaction",
-      "seoDescription": "Aide à la vente et à l'achat de VR à Gatineau: inspection avant transaction, préparation avant vente et priorisation des correctifs pour Gatineau, Ottawa et l'Outaouais.",
+      "seoDescription": "Aide à la vente et à l'achat de VR à Gatineau: inspection avant transaction, préparation avant vente et priorisation des correctifs pour Gatineau et Ottawa.",
       "eyebrow": "Accompagnement avant transaction",
       "opening": "Le service de <strong>vente et d'achat de VR à Gatineau</strong> aide à clarifier l'état du véhicule avant une transaction, à préparer le <strong>VR</strong> pour la mise en vente et à orienter les correctifs qui ont le plus d'impact. Clinique du VR intervient pour réduire les zones grises, mieux encadrer l'achat et améliorer la crédibilité d'un véhicule mis en vente.",
       "lead": "Pour l'<strong>achat</strong> comme pour la <strong>vente</strong>, la confiance repose sur un véhicule bien évalué et bien préparé. Nous vous aidons à y voir plus clair avant de prendre une décision importante.",

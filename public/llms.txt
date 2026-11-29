@@ -1,6 +1,6 @@
 # Clinique du VR
 
-> Modification, amenagement, Van Life, solaire, lithium, inspection, entretien et reparation de vehicules recreatifs (VR) a Gatineau, Ottawa, Outaouais et Laurentides.
+> Modification, amenagement, Van Life, solaire, lithium, inspection, entretien et reparation de vehicules recreatifs (VR) a Gatineau et Ottawa.
 
 ## Services
 - [Modification et amenagement de VR](https://www.cliniqueduvr.ca/services/modification-amenagement/)
@@ -16,7 +16,7 @@
 ## Contact
 - Telephone: 819-669-8787
 - Email: info@cliniqueduvr.ca
-- Region: Gatineau, Ottawa, Outaouais, Laurentides
+- Region: Gatineau et Ottawa
 - RBQ: 5824-9764-01
 
 ## About

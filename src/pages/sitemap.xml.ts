@@ -103,16 +103,12 @@ const englishServiceSlugs = new Set(servicePagesEn.map((service) => service.slug
 const frToEnAreaSlug = new Map([
   ['fuite-eau-vr-gatineau', 'rv-water-leak-gatineau'],
   ['entretien-vr-gatineau', 'rv-maintenance-gatineau'],
-  ['inspection-vr-outaouais', 'rv-inspection-outaouais'],
   ['reparation-vr-ottawa', 'rv-repair-ottawa'],
-  ['infiltration-eau-roulotte-laurentides', 'trailer-water-intrusion-laurentides']
 ]);
 const enToFrAreaSlug = new Map([
   ['rv-water-leak-gatineau', 'fuite-eau-vr-gatineau'],
   ['rv-maintenance-gatineau', 'entretien-vr-gatineau'],
-  ['rv-inspection-outaouais', 'inspection-vr-outaouais'],
   ['rv-repair-ottawa', 'reparation-vr-ottawa'],
-  ['trailer-water-intrusion-laurentides', 'infiltration-eau-roulotte-laurentides']
 ]);
 
 const serviceEntries = servicePages.map((service) => ({

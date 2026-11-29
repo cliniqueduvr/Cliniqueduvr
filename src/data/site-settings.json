@@ -26,8 +26,8 @@
     "mapQuery": "Clinique du VR, 11 rue de Granby, Unite 17, Gatineau, Quebec"
   },
   "serviceArea": {
-    "fr": "Canada, Québec, Ontario, Gatineau, Ottawa, Outaouais, Laurentides",
-    "en": "Canada, Quebec, Ontario, Gatineau, Ottawa, Outaouais, Laurentides"
+    "fr": "Gatineau, Ottawa",
+    "en": "Gatineau, Ottawa"
   },
   "sinceYear": "2013",
   "footerDescription": {

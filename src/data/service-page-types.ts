@@ -17,6 +17,10 @@ export interface ServiceCaseStudy {
   href?: string;
 }
 
+interface ServiceOffering extends WhyChoosePoint {
+  icon: string;
+}
+
 export interface ServicePage {
   slug: string;
   alternateSlug: string;
@@ -37,6 +41,11 @@ export interface ServicePage {
     title: string;
     copy: string;
     label: string;
+  };
+  offerings?: {
+    title: string;
+    featured: ServiceOffering;
+    items: ServiceOffering[];
   };
   detailIntro: string;
   highlights: string[];

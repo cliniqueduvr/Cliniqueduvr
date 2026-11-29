@@ -31,20 +31,10 @@ const serviceAreas = [
     body: 'Seal, roof and membrane maintenance to help prevent water intrusion before the season.'
   },
   {
-    name: 'Outaouais',
-    href: '/en/areas/rv-inspection-outaouais/',
-    body: 'Inspection, pre-purchase validation, and a quick read on the RV’s actual condition.'
-  },
-  {
     name: 'Ottawa',
     href: '/en/areas/rv-repair-ottawa/',
     body: 'Repair related to water, the roof, walls, flooring, and visible damage.'
   },
-  {
-    name: 'Laurentides',
-    href: '/en/areas/trailer-water-intrusion-laurentides/',
-    body: 'Water intrusion, worn seals, and doubts about moisture in a travel trailer.'
-  }
 ];
 const serviceFaqs = [
   {
@@ -53,7 +43,7 @@ const serviceFaqs = [
   },
   {
     question: 'Do you only work in Gatineau?',
-    answer: 'No. The workshop is in Gatineau. Inspection, maintenance and repair remain mostly regional. For custom modification, solar and lithium projects, we can also frame requests from across Canada when the vehicle can be planned for workshop work.'
+    answer: 'We serve Gatineau and Ottawa. Work is carried out at our Gatineau workshop.'
   },
   {
     question: 'Where is the work completed?',
@@ -67,15 +57,15 @@ const quickSteps = [
 ];
 const priorityServiceSearches = [
   {
-    title: 'RV modification in Canada',
+    title: 'RV modification in Gatineau',
     body: 'Interior upgrades, off-grid power, solar, lithium, heating, ventilation and custom projects framed remotely and planned for workshop work.'
   },
   {
-    title: 'RV solar installation in Canada',
+    title: 'RV solar installation in Gatineau',
     body: 'Solar panels, lithium batteries, Victron Energy and Bluetti products, MPPT controllers, inverters and upgrades for long-distance travel.'
   },
   {
-    title: 'RV water-intrusion repair in the Laurentides',
+    title: 'RV water-intrusion repair in Gatineau and Ottawa',
     body: 'Leak diagnosis, roof, membrane, seals, walls, flooring and restoration after water damage.'
   },
   {
@@ -143,7 +133,7 @@ const breadcrumbs = buildBreadcrumbSchema([
     <section class="priority-search-section">
       <div class="container">
         <h2>Services searched by region</h2>
-          <p class="section-intro">These groupings help route frequent requests from Canada, Quebec, Ontario, Gatineau, Ottawa, Outaouais, and the Laurentides.</p>
+          <p class="section-intro">These groupings help route frequent requests from Gatineau and Ottawa.</p>
         <div class="priority-search-grid">
           {priorityServiceSearches.map((item) => (
             <article class="priority-search-card">
@@ -158,7 +148,7 @@ const breadcrumbs = buildBreadcrumbSchema([
     <section class="service-areas-section">
       <div class="container">
         <h2>Areas served</h2>
-        <p class="section-intro">We receive requests from Outaouais, Ottawa, and the Laurentides depending on the type of service and the vehicle’s situation.</p>
+        <p class="section-intro">We receive requests from Gatineau and Ottawa depending on the type of service and the vehicle’s situation.</p>
         <div class="area-grid">
           {serviceAreas.map((area) => (
             <a class="area-card" href={area.href}>

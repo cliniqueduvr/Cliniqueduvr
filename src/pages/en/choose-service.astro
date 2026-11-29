@@ -52,9 +52,7 @@ const symptomCards = [
 const serviceAreas = [
   { name: 'Gatineau | Water leak', href: '/en/areas/rv-water-leak-gatineau/' },
   { name: 'Gatineau | Maintenance', href: '/en/areas/rv-maintenance-gatineau/' },
-  { name: 'Outaouais', href: '/en/areas/rv-inspection-outaouais/' },
   { name: 'Ottawa', href: '/en/areas/rv-repair-ottawa/' },
-  { name: 'Laurentides', href: '/en/areas/trailer-water-intrusion-laurentides/' }
 ];
 const faqs = [
   {
@@ -119,7 +117,7 @@ const breadcrumbs = buildBreadcrumbSchema([
     <section class="areas-section">
       <div class="container">
         <h2>Areas served</h2>
-        <p class="section-copy">We receive requests from Outaouais, Ottawa, and the Laurentides depending on the type of need and the vehicle’s situation.</p>
+        <p class="section-copy">We receive requests from Gatineau and Ottawa depending on the type of need and the vehicle’s situation.</p>
         <div class="card-grid areas-grid">
           {serviceAreas.map((area) => (
             <a class="info-card choice-card" href={area.href}>

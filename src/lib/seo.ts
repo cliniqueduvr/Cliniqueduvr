@@ -1,3 +1,5 @@
+const serviceAreaCities = ['Gatineau', 'Ottawa'].map((name) => ({ '@type': 'City', name }));
+
 export const SITE_URL = 'https://cliniqueduvr.ca';
 export const BRAND_IMAGE = `${SITE_URL}/clinique-du-vr-brand.png`;
 
@@ -87,15 +89,7 @@ export function buildLocalBusinessSchema({
     inLanguage: ['fr-CA', 'en-CA'],
     availableLanguage: ['fr-CA', 'en-CA'],
     foundingDate: '2013',
-    areaServed: [
-      { '@type': 'Country', name: 'Canada' },
-      { '@type': 'City', name: 'Gatineau' },
-      { '@type': 'City', name: 'Ottawa' },
-      { '@type': 'AdministrativeArea', name: 'Outaouais' },
-      { '@type': 'AdministrativeArea', name: 'Laurentides' },
-      { '@type': 'AdministrativeArea', name: 'Québec' },
-      { '@type': 'AdministrativeArea', name: 'Ontario' }
-    ],
+    areaServed: serviceAreaCities,
     address: {
       '@type': 'PostalAddress',
       streetAddress: '11 rue de Granby, Unité 17',
@@ -119,7 +113,7 @@ export function buildLocalBusinessSchema({
         contactType: 'customer service',
         telephone,
         email,
-        areaServed: ['CA', 'CA-QC', 'CA-ON'],
+        areaServed: serviceAreaCities,
         availableLanguage: ['fr-CA', 'en-CA']
       }
     ],
@@ -217,13 +211,7 @@ export function buildServiceSchema({
     '@type': 'Service',
     name,
     provider: { '@id': `${SITE_URL}/#clinique-du-vr` },
-    areaServed: [
-      { '@type': 'Country', name: 'Canada' },
-      { '@type': 'City', name: 'Gatineau' },
-      { '@type': 'City', name: 'Ottawa' },
-      { '@type': 'AdministrativeArea', name: 'Outaouais' },
-      { '@type': 'AdministrativeArea', name: 'Laurentides' }
-    ],
+    areaServed: serviceAreaCities,
     serviceType,
     description: stripHtml(description)
   };

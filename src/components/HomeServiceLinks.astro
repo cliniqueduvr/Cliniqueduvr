@@ -12,7 +12,8 @@ const services = isEnglish
     ]
   : [
       { href: '/services/reparation/', label: 'Réparation de VR et de roulottes', icon: 'fas fa-toolbox' },
-      { href: '/services/carrosserie/', label: 'Carrosserie auto, camion et camion lourd', icon: 'fas fa-truck' }
+      { href: '/services/carrosserie/', label: 'Carrosserie auto, camion et camion lourd', icon: 'fas fa-truck' },
+      { href: '/services/esthetique-polissage-cirage/', label: 'Esthétique, PPF et nano céramique', icon: 'fas fa-spray-can-sparkles' }
     ];
 ---
 
@@ -29,7 +30,7 @@ const services = isEnglish
 <style>
   .service-links {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
     gap: 0.8rem;
     margin-top: 1rem;
   }
