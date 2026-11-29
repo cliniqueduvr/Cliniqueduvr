@@ -1,0 +1,126 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { esthetiqueGuidePath, esthetiqueGuides, esthetiqueServicePath } from '../../data/esthetique-guides';
+import { buildArticleSchema, buildBreadcrumbSchema, buildFAQSchema } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return esthetiqueGuides.map((guide) => ({
+    params: { esthetique: guide.slug },
+    props: { guide }
+  }));
+}
+
+const { guide } = Astro.props;
+const path = esthetiqueGuidePath(guide.slug);
+const schemas = [
+  buildArticleSchema({ headline: guide.title, description: guide.description, path }),
+  buildFAQSchema(guide.faqs),
+  buildBreadcrumbSchema([
+    { name: 'Accueil', path: '/' },
+    { name: 'Ressources' },
+    { name: guide.label }
+  ])
+];
+---
+
+<Layout title={`${guide.title} | Clinique du VR Gatineau`} description={guide.description} canonicalPath={path} frPath={path} schemas={schemas} ogType="article">
+  <Header />
+  <main>
+    <section class="interior-hero">
+      <div class="container interior-hero-grid">
+        <div class="interior-hero-copy">
+          <p class="interior-eyebrow">Ressource pratique · Esthétique</p>
+          <h1>{guide.title}</h1>
+          <p class="interior-lead">{guide.lead}</p>
+        </div>
+        <aside class="interior-hero-card">
+          <div class="interior-hero-icon"><i class={guide.icon} aria-hidden="true"></i></div>
+          <h2>Quand choisir ce service?</h2>
+          <p>{guide.use}</p>
+          <a class="interior-hero-link" href="#comparer">Comparer les trois services</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="interior-section">
+      <div class="container interior-body-grid">
+        <article class="interior-content-main">
+          {guide.sections.map(({ title, text }, index) => (
+            <section class:list={['interior-card', { 'interior-card-alt': index % 2 === 1 }]}>
+              <h2>{title}</h2>
+              <p class="interior-copy">{text}</p>
+            </section>
+          ))}
+
+          <section class="interior-card interior-card-alt" id="comparer">
+            <h2>PPF, nano céramique ou polissage?</h2>
+            <dl class="service-comparison">
+              {esthetiqueGuides.map((item) => (
+                <div>
+                  <dt>{item.slug === guide.slug ? item.label : <a href={esthetiqueGuidePath(item.slug)}>{item.label}</a>}</dt>
+                  <dd>{item.benefit}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <section class="interior-card">
+            <h2>Questions fréquentes</h2>
+            <div class="interior-faq-list">
+              {guide.faqs.map(({ question, answer }) => (
+                <details class="interior-faq-item">
+                  <summary><h3>{question}</h3></summary>
+                  <p>{answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        </article>
+
+        <aside class="interior-side-panel">
+          <div class="interior-side-card interior-side-card-primary">
+            <h3>Demander une soumission</h3>
+            <p>À notre atelier de Gatineau, nous évaluons les surfaces des roulottes, VR, autos, camions, camions lourds et camions de travail.</p>
+            <a class="interior-side-button" href="/contact/#formulaire-soumission">Décrire votre projet</a>
+          </div>
+          <div class="interior-side-card">
+            <h3>À lire aussi</h3>
+            <nav class="interior-service-nav" aria-label="Ressources et service d’esthétique">
+              {esthetiqueGuides.filter((item) => item.slug !== guide.slug).map((item) => (
+                <a href={esthetiqueGuidePath(item.slug)}><i class={item.icon} aria-hidden="true"></i><span>{item.label}</span></a>
+              ))}
+              <a href={esthetiqueServicePath}><i class="fas fa-spray-can-sparkles" aria-hidden="true"></i><span>Service d’esthétique</span></a>
+            </nav>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  #comparer {
+    scroll-margin-top: 8rem;
+  }
+
+  .service-comparison {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0;
+  }
+
+  .service-comparison dt {
+    font-weight: 700;
+  }
+
+  .service-comparison a {
+    text-decoration: underline;
+  }
+
+  .service-comparison dd {
+    margin: 0.15rem 0 0;
+  }
+</style>

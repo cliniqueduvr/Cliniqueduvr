@@ -1,4 +1,5 @@
 ---
+import { esthetiqueGuidePath, esthetiqueGuides } from '../data/esthetique-guides';
 import siteSettings from '../data/site-settings.json';
 import type { ServicePage } from '../data/service-page-types';
 
@@ -331,6 +332,11 @@ const defaultLocalServiceFocus = isEnglish
                 </div>
               ))}
             </div>
+            <nav class="esthetique-guides" aria-label="Guides sur l’esthétique">
+              {esthetiqueGuides.map(({ slug, label }) => (
+                <a href={esthetiqueGuidePath(slug)}>{label}</a>
+              ))}
+            </nav>
           </section>
         )}
 
@@ -636,6 +642,18 @@ const defaultLocalServiceFocus = isEnglish
   .hero-link:hover {
     text-decoration: none;
     background: var(--brand-navy-dark);
+  }
+
+  .esthetique-guides {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-top: 1rem;
+  }
+
+  .esthetique-guides a {
+    font-weight: 700;
+    text-decoration: underline;
   }
 
   .offerings-link {

@@ -1,3 +1,4 @@
+import { esthetiqueGuidePath, esthetiqueGuides } from '../data/esthetique-guides';
 import servicePagesData from '../data/service-pages.json';
 import servicePagesEnData from '../data/service-pages-en.json';
 import { localAreaPagesFr, localAreaPagesEn } from '../data/local-area-pages';
@@ -73,6 +74,7 @@ const staticEntries: UrlEntry[] = [
   { path: '/choisir-service/', lastmod: pageLastmods.get('/choisir-service/') ?? defaultLastmod, alternatePaths: ['/en/choose-service/'] },
   { path: '/faq/', lastmod: pageLastmods.get('/faq/') ?? defaultLastmod, alternatePaths: ['/en/faq/'] },
   { path: '/zones-desservies/', lastmod: pageLastmods.get('/zones-desservies/') ?? defaultLastmod, alternatePaths: ['/en/service-areas/'] },
+  ...esthetiqueGuides.map(({ slug }) => ({ path: esthetiqueGuidePath(slug), lastmod: '2026-11-29' })),
   { path: '/ressources/van-life/', lastmod: localSiteLastmod, alternatePaths: ['/en/resources/van-life-conversion/'] },
   { path: '/ressources/infiltration-eau-vr/', lastmod: pageLastmods.get('/ressources/infiltration-eau-vr/') ?? defaultLastmod, alternatePaths: ['/en/resources/rv-water-intrusion/'] },
   { path: '/ressources/entretien-vr-deux-fois-par-an/', lastmod: pageLastmods.get('/ressources/entretien-vr-deux-fois-par-an/') ?? defaultLastmod, alternatePaths: ['/en/resources/twice-yearly-rv-maintenance/'] },

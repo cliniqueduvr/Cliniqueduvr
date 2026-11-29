@@ -1,4 +1,5 @@
 ---
+import { esthetiqueGuidePath, esthetiqueGuides } from '../data/esthetique-guides';
 import siteSettings from '../data/site-settings.json';
 import servicePagesFr from '../data/service-pages.json';
 import servicePagesEn from '../data/service-pages-en.json';
@@ -142,6 +143,10 @@ const resourceMenuItems = isEnglish
       { label: 'Propane-free RV', href: '/en/resources/victron-bluetti-propane-free-rv/', active: currentPath === '/en/resources/victron-bluetti-propane-free-rv/' }
     ]
   : [
+      ...esthetiqueGuides.map(({ slug, label }) => {
+        const href = esthetiqueGuidePath(slug);
+        return { label, href, active: currentPath === href };
+      }),
       { label: 'Van Life', href: '/ressources/van-life/', active: currentPath === '/ressources/van-life/' },
       { label: "Infiltration d'eau", href: '/ressources/infiltration-eau-vr/', active: currentPath === '/ressources/infiltration-eau-vr/' },
       { label: 'Entretien recommandé', href: '/ressources/entretien-vr-deux-fois-par-an/', active: currentPath === '/ressources/entretien-vr-deux-fois-par-an/' },
