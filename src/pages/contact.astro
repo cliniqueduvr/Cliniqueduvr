@@ -36,6 +36,7 @@ const schemas = [
           <p class="interior-eyebrow">Atelier de Gatineau</p>
           <h1>{contactPage.formSection.title}</h1>
           <p class="interior-lead">{contactPage.formSection.intro}</p>
+          <a class="bodywork-link" href="/soumission-carrosserie/">Soumission en carrosserie</a>
         </div>
 
         <aside class="interior-hero-card">
@@ -74,7 +75,13 @@ const schemas = [
             </div>
           </section>
 
-          <section class="interior-card" id="formulaire-soumission">
+          <section class="interior-card bodywork-callout" id="formulaire-soumission" aria-labelledby="bodywork-contact-title">
+            <h2 id="bodywork-contact-title">Carrosserie auto et camion</h2>
+            <p>Recevez un lien par texto pour nous transmettre les photos de votre véhicule.</p>
+            <a class="bodywork-link" href="/soumission-carrosserie/">Soumission en carrosserie</a>
+          </section>
+
+          <section class="interior-card">
             <h2>{contactPage.formSection.title}</h2>
             {!isFormConfigured && (
               <p class="intro-copy">{contactPage.formSection.unconfiguredNote}</p>
@@ -264,6 +271,26 @@ const schemas = [
 <style>
   .interior-hero-copy h1 { max-width: 12ch; }
   .contact-form-section { display: grid; gap: 1.5rem; }
+  .bodywork-callout {
+    background: #fff8db;
+    border: 1px solid #e8ca58;
+    scroll-margin-top: 7rem;
+  }
+  .bodywork-callout p { margin-bottom: .85rem; }
+  .bodywork-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: .65rem 1rem;
+    border-radius: 6px;
+    background: var(--brand-gold);
+    color: var(--brand-navy-dark);
+    font-weight: 800;
+    text-align: center;
+  }
+  .interior-hero-copy .bodywork-link { margin-top: 1rem; }
+  .bodywork-link:hover { text-decoration: underline; }
   .intro-copy { color: var(--brand-muted); margin-bottom: 1rem; }
   .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
   .guide-item { background: var(--brand-surface); border-radius: 16px; padding: 1rem; }

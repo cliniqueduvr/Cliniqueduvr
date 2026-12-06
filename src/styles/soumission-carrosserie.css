@@ -1,0 +1,48 @@
+.bodywork {
+  width: min(100% - 2rem, 43rem);
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4.5rem) 0;
+  color: #142135;
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+.bodywork h1 { margin: .25rem 0 .65rem; font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.08; }
+.bodywork-kicker { color: #284f78; margin: 0; font-weight: 700; }
+.bodywork-card {
+  display: grid;
+  gap: 1rem;
+  border: 1px solid #cbd6e2;
+  border-radius: 1rem;
+  background: #f4f7fa;
+  padding: clamp(1rem, 4vw, 2rem);
+  margin-top: 1.5rem;
+}
+.bodywork-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.bodywork label { display: grid; gap: .35rem; font-weight: 650; min-width: 0; }
+.bodywork input:not([type="checkbox"]) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #778aa0;
+  border-radius: .5rem;
+  background: white;
+  padding: .75rem;
+  color: inherit;
+  font: inherit;
+}
+.bodywork small { color: #40566e; font-size: .9rem; }
+.bodywork .bodywork-consent { display: flex; align-items: baseline; gap: .6rem; }
+.bodywork [name="vin"] { text-transform: uppercase; }
+.bodywork button {
+  border: 0;
+  border-radius: .5rem;
+  padding: .85rem 1rem;
+  background: #163d68;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.bodywork button:disabled { opacity: .7; cursor: default; }
+.bodywork-status { margin: 0; font-weight: 650; }
+.bodywork-status:empty, .bodywork [hidden] { display: none; }
+@media (max-width: 34rem) { .bodywork-names { grid-template-columns: 1fr; } }

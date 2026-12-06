@@ -1,0 +1,63 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import '../../styles/soumission-carrosserie.css';
+---
+<Layout title="Soumission de carrosserie auto et camion | Clinique du VR"
+  description="Demandez une soumission de carrosserie pour votre auto ou camion à Gatineau. Recevez un lien par texto pour transmettre vos photos.">
+  <Header />
+  <main class="bodywork">
+    <p class="bodywork-kicker">Atelier de Gatineau</p>
+    <h1>Soumission de carrosserie</h1>
+    <p>Pour votre auto ou camion, remplissez le formulaire. Vous recevrez un texto avec un lien pour prendre et transmettre les photos de votre véhicule.</p>
+    <form id="bodywork-request" method="post" class="bodywork-card">
+      <div class="bodywork-names">
+        <label>Prénom<input name="prenom" autocomplete="given-name" required maxlength="80" /></label>
+        <label>Nom<input name="nom" autocomplete="family-name" required maxlength="80" /></label>
+      </div>
+      <label>Numéro de téléphone cellulaire<input name="telephone" type="tel" autocomplete="tel" required maxlength="24" /></label>
+      <label>Numéro de série du véhicule (NIV)
+        <input name="vin" required minlength="17" maxlength="17" pattern="[A-HJ-NPR-Za-hj-npr-z0-9]{17}"
+          autocapitalize="characters" spellcheck="false" aria-describedby="vin-help" />
+      </label>
+      <small id="vin-help">17 caractères. Cherchez le NIV au bas du pare-brise, côté conducteur, ou sur votre certificat d’immatriculation.</small>
+      <div hidden><label>Site Web<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <label class="bodywork-consent"><input type="checkbox" name="consent" required /> J’accepte de recevoir un texto de la Clinique du VR pour cette demande.</label>
+      <button type="submit" disabled>Recevoir le lien par texto</button>
+      <p role="status" class="bodywork-status"></p>
+      <noscript>Activez JavaScript pour envoyer votre demande.</noscript>
+    </form>
+  </main>
+  <Footer />
+</Layout>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#bodywork-request')!;
+  const button = form.querySelector('button')!;
+  const status = form.querySelector<HTMLElement>('[role="status"]')!;
+  button.disabled = false;
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    button.disabled = true;
+    status.textContent = 'Envoi en cours…';
+    try {
+      const response = await fetch('/.netlify/functions/soumission-carrosserie', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        status.textContent = result.error;
+        button.disabled = false;
+        return;
+      }
+      form.reset();
+      form.querySelectorAll('input').forEach((input) => input.disabled = true);
+      status.textContent = 'Vérifiez vos textos et ouvrez le lien pour transmettre vos photos.';
+    } catch {
+      status.textContent = 'Impossible de confirmer l’envoi. Vérifiez vos textos avant de réessayer.';
+      button.disabled = false;
+    }
+  });
+</script>

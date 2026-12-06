@@ -1,0 +1,132 @@
+---
+import '../../styles/soumission-carrosserie.css';
+
+const photos = [
+  ['avant', 'Avant du véhicule', 'Prenez le véhicule de face, en entier.'],
+  ['arriere', 'Arrière du véhicule', 'Prenez le véhicule de derrière, en entier.'],
+  ['cote', 'Profil du véhicule', 'Cadrez le côté touché au complet.'],
+  ['ensemble', 'Vue d’ensemble des dommages', 'Reculez pour montrer où se trouvent les dommages sur le véhicule.'],
+  ['detail', 'Gros plan des dommages', 'Approchez-vous et cadrez la partie la plus endommagée.']
+];
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Photos de carrosserie | Clinique du VR</title>
+</head>
+<body>
+  <main class="bodywork">
+    <p class="bodywork-kicker">Clinique du VR</p>
+    <h1>Photos de votre véhicule</h1>
+    <p>Prenez les photos à la lumière du jour. Vous pouvez utiliser votre appareil photo ou choisir des images déjà prises.</p>
+    <p id="photo-status" class="bodywork-status" role="status">Vérification du lien…</p>
+    <noscript>Activez JavaScript pour transmettre vos photos.</noscript>
+    <form id="vehicle-photos" class="bodywork-card" hidden>
+      {photos.map(([slot, label, help]) => (
+        <label>
+          {label}
+          <small id={slot + '-help'}>{help}</small>
+          <input name={slot} type="file" accept="image/*" aria-describedby={slot + '-help'} required />
+          <small data-received hidden>Photo reçue</small>
+        </label>
+      ))}
+      <button type="submit">Transmettre mes photos</button>
+    </form>
+  </main>
+</body>
+</html>
+<script>
+  const token = location.hash.slice(1);
+  const form = document.querySelector<HTMLFormElement>('#vehicle-photos')!;
+  const status = document.querySelector<HTMLElement>('#photo-status')!;
+  const button = form.querySelector('button')!;
+  const inputs = [...form.querySelectorAll('input')];
+
+  async function send(method: string, photo?: HTMLInputElement, body?: Blob) {
+    const url = '/.netlify/functions/soumission-carrosserie' +
+      (photo ? '?photo=' + encodeURIComponent(photo.name) : '');
+    const response = await fetch(url, { method, headers: { 'X-Photo-Token': token }, body });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error);
+    return result;
+  }
+
+  async function jpeg(file: File) {
+    const url = URL.createObjectURL(file);
+    try {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      const scale = Math.min(1, 1600 / Math.max(image.width, image.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      const context = canvas.getContext('2d')!;
+      context.fillStyle = '#fff';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', .82));
+      if (!blob) throw new Error();
+      return blob;
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  function markReceived(input: HTMLInputElement) {
+    input.disabled = true;
+    input.hidden = true;
+    input.parentElement!.querySelector<HTMLElement>('[data-received]')!.hidden = false;
+  }
+
+  function complete() {
+    form.hidden = true;
+    status.textContent = 'Merci. Nous avons reçu les cinq photos de votre véhicule.';
+  }
+
+  async function initialize() {
+    if (!/^[A-Za-z0-9_-]{32}$/.test(token)) {
+      status.textContent = 'Ouvrez le lien complet reçu par texto.';
+      return;
+    }
+    try {
+      const result = await send('GET');
+      if (result.complete) return complete();
+      inputs.filter((input) => result.uploaded.includes(input.name)).forEach(markReceived);
+      form.hidden = false;
+      status.textContent = '';
+    } catch (error) {
+      status.textContent = error instanceof Error ? error.message : 'Impossible de vérifier le lien.';
+    }
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    button.disabled = true;
+    try {
+      for (const input of inputs.filter((item) => !item.disabled)) {
+        const file = input.files?.[0];
+        if (!file) throw new Error('Ajoutez les photos manquantes.');
+        status.textContent = 'Transmission des photos…';
+        const photo = await jpeg(file).catch(() => {
+          input.focus();
+          throw new Error('Une photo ne peut pas être ouverte. Choisissez une image JPEG ou PNG.');
+        });
+        const result = await send('PUT', input, photo);
+        if (result.complete) return complete();
+        markReceived(input);
+      }
+      await send('POST');
+      complete();
+    } catch (error) {
+      status.textContent = error instanceof Error ? error.message : 'La transmission a échoué. Réessayez.';
+      button.disabled = false;
+    }
+  });
+
+  void initialize();
+</script>
