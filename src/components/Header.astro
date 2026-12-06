@@ -134,6 +134,13 @@ const serviceMenuItems = orderedServicePages
     href: isEnglish ? `/en/services/${service.slug}/` : `/services/${service.slug}/`,
     active: currentPath === (isEnglish ? `/en/services/${service.slug}/` : `/services/${service.slug}/`)
   }));
+if (!isEnglish) {
+  serviceMenuItems.push({
+    label: 'Peinture de VR et de camions',
+    href: '/services/peinture-vr/',
+    active: currentPath === '/services/peinture-vr/'
+  });
+}
 const resourceMenuItems = isEnglish
   ? [
       { label: 'Van Life', href: '/en/resources/van-life-conversion/', active: currentPath === '/en/resources/van-life-conversion/' },

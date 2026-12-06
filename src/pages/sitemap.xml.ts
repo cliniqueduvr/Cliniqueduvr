@@ -67,6 +67,7 @@ const staticEntries: UrlEntry[] = [
   { path: '/', lastmod: pageLastmods.get('/') ?? defaultLastmod, alternatePaths: ['/en/'] },
   { path: '/about/', lastmod: localSiteLastmod, alternatePaths: ['/en/about/'] },
   { path: '/services/', lastmod: pageLastmods.get('/services/') ?? defaultLastmod, alternatePaths: ['/en/services/'] },
+  { path: '/services/peinture-vr/', lastmod: '2026-12-06' },
   { path: '/magasin/', lastmod: '2026-06-14', alternatePaths: ['/en/store/'] },
   { path: '/realisations/', lastmod: defaultLastmod, alternatePaths: ['/en/realisations/'] },
   { path: '/contact/', lastmod: pageLastmods.get('/contact/') ?? defaultLastmod, alternatePaths: ['/en/contact/'] },

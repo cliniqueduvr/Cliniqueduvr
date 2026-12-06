@@ -1,0 +1,113 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import siteSettings from '../../data/site-settings.json';
+import { buildBreadcrumbSchema, buildServiceSchema } from '../../lib/seo';
+
+const path = '/services/peinture-vr/';
+const title = 'Peinture complète de VR, roulottes et camions lourds à Gatineau';
+const description = 'Peinture complète de VR, roulottes, fifth wheels et camions lourds à Gatineau. Atelier pour véhicules jusqu’à 55 pieds de long et 14 pieds de haut. Reprise des bandes décoratives.';
+const quoteHref = '/contact/#formulaire-general';
+const phoneHref = `tel:${siteSettings.phone.href}`;
+const schemas = [
+  buildServiceSchema({ name: title, serviceType: 'Peinture complète de véhicules', description }),
+  buildBreadcrumbSchema([
+    { name: 'Accueil', path: '/' },
+    { name: 'Services', path: '/services/' },
+    { name: 'Peinture de VR et de camions' }
+  ])
+];
+---
+
+<Layout title={title + ' | Clinique du VR'} description={description} canonicalPath={path} schemas={schemas}>
+  <Header />
+  <main class="paint">
+    <section class="paint-hero">
+      <div class="container paint-hero-grid">
+        <div class="paint-copy">
+          <p class="paint-kicker">Atelier de peinture à Gatineau</p>
+          <h1>Peinture complète de VR et de camions lourds</h1>
+          <p>Redonnez du caractère à votre véhicule. Spécialistes des VR et des roulottes, nous réalisons des peintures complètes et refaisons les bandes décoratives, aussi appelées « stripes ».</p>
+          <dl class="paint-capacity" aria-label="Dimensions maximales de l’atelier">
+            <div><dt>Longueur maximale</dt><dd>55 pi</dd></div>
+            <div><dt>Hauteur maximale</dt><dd>14 pi</dd></div>
+          </dl>
+          <div class="paint-actions">
+            <a class="paint-cta" href={quoteHref}>Demander une soumission</a>
+            <a class="paint-phone" href={phoneHref}>Appeler le {siteSettings.phone.display}</a>
+          </div>
+        </div>
+        <figure class="paint-visual">
+          <img src="/images/peinture-motorise.webp" width="1440" height="960"
+            alt="Motorisé blanc et bleu marine avec bandes décoratives dorées" fetchpriority="high" />
+          <figcaption>Illustration d’un motorisé avec ses bandes décoratives.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="container paint-projects" aria-labelledby="paint-projects-title">
+      <div>
+        <p class="paint-kicker">Notre spécialité</p>
+        <h2 id="paint-projects-title">VR, roulottes et fifth wheels</h2>
+        <p>Une finition ternie, des bandes décolorées ou simplement envie de changer de style? Confiez-nous la peinture extérieure complète de votre motorisé, de votre roulotte ou de votre roulotte à sellette.</p>
+      </div>
+      <div class="paint-stripes">
+        <h3>Redonnez vie à vos stripes</h3>
+        <p>Nous refaisons les bandes décoratives de votre VR. Dites-nous si vous souhaitez retrouver le motif d’origine ou donner un nouveau style à votre véhicule.</p>
+      </div>
+    </section>
+
+    <section class="paint-vehicles" aria-labelledby="paint-vehicles-title">
+      <div class="container paint-projects">
+        <h2 id="paint-vehicles-title">Autos, camions et camions lourds</h2>
+        <p>Notre atelier réalise aussi la peinture complète d’autos, de camions et de camions lourds. Pour un véhicule de grand format, donnez-nous sa longueur et sa hauteur totales afin que nous puissions confirmer qu’il entre dans l’atelier.</p>
+      </div>
+    </section>
+
+    <section class="container paint-quote" aria-labelledby="paint-quote-title">
+      <div>
+        <h2 id="paint-quote-title">Parlez-nous de votre projet de peinture</h2>
+        <p>Indiquez le type de véhicule, sa marque, son modèle et ses dimensions. Joignez des photos d’ensemble et des gros plans des bandes si vous souhaitez les refaire.</p>
+      </div>
+      <a class="paint-cta" href={quoteHref}>Demander une soumission</a>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .paint { color: #172e4b; background: #fff; }
+  .paint h1, .paint h2, .paint h3 { line-height: 1.12; margin: 0 0 .8rem; }
+  .paint h1 { color: #fff; font-size: clamp(2.5rem, 5vw, 4.65rem); }
+  .paint h2 { font-size: clamp(1.85rem, 3.5vw, 2.75rem); }
+  .paint h3 { font-size: clamp(1.35rem, 2.5vw, 1.85rem); }
+  .paint p { margin: 0; line-height: 1.6; }
+  .paint .paint-kicker { margin: 0 0 .55rem; font-size: .88rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  .paint-hero { background: #0f223a; color: #e8eff7; padding: clamp(2.25rem, 6vw, 5rem) 0; }
+  .paint-hero .paint-kicker { color: var(--brand-gold); }
+  .paint-hero-grid, .paint-projects { display: grid; gap: clamp(1.5rem, 5vw, 4rem); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+  .paint-copy > p:not(.paint-kicker) { max-width: 53ch; font-size: 1.08rem; }
+  .paint-capacity { display: flex; flex-wrap: wrap; gap: 1rem clamp(1rem, 5vw, 2.5rem); margin: 1.3rem 0; }
+  .paint-capacity div { display: flex; flex-direction: column-reverse; border-left: 3px solid var(--brand-gold); padding-left: .8rem; }
+  .paint-capacity dt { font-size: .9rem; font-weight: 700; }
+  .paint-capacity dd { margin: 0; color: #fff; font: 700 clamp(1.85rem, 5vw, 2.85rem)/1.12 Oswald, sans-serif; }
+  .paint-actions { display: flex; flex-wrap: wrap; gap: .65rem 1.2rem; align-items: center; }
+  .paint-cta, .paint-phone { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; font-weight: 800; }
+  .paint-cta { background: var(--brand-gold); color: #102238; border-radius: 6px; padding: .7rem 1.05rem; text-align: center; }
+  .paint-cta:hover { background: #ffe568; }
+  .paint-phone { color: #fff; text-decoration: underline; text-underline-offset: .2em; }
+  .paint-visual { margin: 0; }
+  .paint-visual img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .paint-visual figcaption { margin-top: .5rem; color: #d2ddeb; font-size: .88rem; }
+  .paint-projects, .paint-quote { padding-block: clamp(2rem, 5vw, 4rem); }
+  .paint-stripes { background: #fff6d6; border-left: 4px solid var(--brand-gold); border-radius: 6px; padding: clamp(1rem, 3vw, 2rem); }
+  .paint-vehicles { background: #eff3f8; }
+  .paint-vehicles h2 { margin-bottom: 0; }
+  .paint-quote { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; }
+  .paint-quote p { max-width: 62ch; }
+  @media (max-width: 760px) {
+    .paint-hero-grid, .paint-projects { grid-template-columns: 1fr; }
+    .paint-vehicles .paint-projects { gap: .8rem; }
+  }
+</style>

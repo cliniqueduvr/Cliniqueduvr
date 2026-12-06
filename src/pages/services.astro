@@ -97,6 +97,12 @@ const breadcrumbs = buildBreadcrumbSchema([
         <div class="services-main">
           <section class="services-grid-section">
             <div class="services-grid">
+              <a class="service-card" href="/services/peinture-vr/">
+                <p class="card-eyebrow">Atelier de peinture à Gatineau</p>
+                <h2 class="card-title">Peinture de VR et de camions</h2>
+                <p class="card-copy">Peinture complète et reprise des bandes décoratives. Atelier pour véhicules jusqu’à 55 pieds de long et 14 pieds de haut.</p>
+                <span>En savoir plus</span>
+              </a>
               {visibleServicePages.map((service) => (
                 <a class="service-card" href={`/services/${service.slug}/`}>
                   <p class="card-eyebrow">{service.eyebrow}</p>
