@@ -21,8 +21,8 @@ const privacyHref = isEnglish ? '/en/privacy/' : '/privacy/';
       <strong>{isEnglish ? 'Privacy and cookies' : 'Confidentialité et témoins'}</strong>
       <p>
         {isEnglish
-          ? 'Allow Google Ads and any configured Google Analytics and Meta tools to measure visits, contact clicks and requests and link them to campaigns?'
-          : 'Acceptez-vous que Google Ads et, si activés, Google Analytics et Meta mesurent les visites, clics et demandes pour les relier aux campagnes?'}
+          ? 'Allow Google Ads, Google Analytics, Meta and Metricool to measure visits, contact clicks and requests and link them to campaigns?'
+          : 'Acceptez-vous que Google Ads, Google Analytics, Meta et Metricool mesurent les visites, clics et demandes pour les relier aux campagnes?'}
       </p>
     </div>
     <div class="cookie-consent__actions">
@@ -41,7 +41,7 @@ const privacyHref = isEnglish ? '/en/privacy/' : '/privacy/';
 
 <script is:inline>
   (() => {
-    const key = 'vr-consent-v2';
+    const key = 'vr-consent-v3';
     const banner = document.getElementById('cookie-consent');
     let choice;
     try { choice = localStorage.getItem(key); } catch {}

@@ -76,9 +76,10 @@ const hasGoogleAds = Boolean(googleAdsId || gaId || pixelId);
           function start() {
             if (enabled) return;
             enabled = true;
-            const load = src => {
+            const load = (src, onLoad) => {
               const script = document.createElement('script');
               script.async = true;
+              if (onLoad) script.addEventListener('load', onLoad, { once: true });
               script.src = src;
               document.head.append(script);
             };
@@ -130,9 +131,12 @@ const hasGoogleAds = Boolean(googleAdsId || gaId || pixelId);
               }, campaign.expires - Date.now() + 50);
             }
             const allowed = () => {
-              try { return localStorage.getItem('vr-consent-v2') !== 'rejected'; }
+              try { return localStorage.getItem('vr-consent-v3') !== 'rejected'; }
               catch { return true; }
             };
+            load('https://tracker.metricool.com/resources/be.js', () => {
+              if (allowed()) window.beTracker?.t({ hash: 'faf553acab41214a8adbae7390625d06' });
+            });
             document.addEventListener('submit', event => {
               const form = event.target;
               if (!allowed() || !form.querySelector('[name="form-name"]') || event.defaultPrevented) return;
@@ -171,7 +175,7 @@ const hasGoogleAds = Boolean(googleAdsId || gaId || pixelId);
             } catch {}
           }
           window.addEventListener('storage', event => {
-            if (event.key !== 'vr-consent-v2') return;
+            if (event.key !== 'vr-consent-v3') return;
             if (event.newValue === 'accepted') start();
             else {
               try {
@@ -182,7 +186,7 @@ const hasGoogleAds = Boolean(googleAdsId || gaId || pixelId);
             }
           });
           window.addEventListener('vr-accepted', start, { once: true });
-          try { if (localStorage.getItem('vr-consent-v2') === 'accepted') start(); } catch {}
+          try { if (localStorage.getItem('vr-consent-v3') === 'accepted') start(); } catch {}
         })();
       </script>
     )}
