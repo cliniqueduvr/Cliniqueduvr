@@ -4,12 +4,12 @@
   "hero": {
     "logoAlt": "Logo Clinique du VR - services VR, roulotte et finition",
     "title": "Réparation • Diagnostic • Carrosserie • Aménagement • Entretien",
-    "tagline": "Un atelier complet pour VR et roulottes: réparation, diagnostic, entretien, aménagement et modification. Les services d'esthétique, fibre de verre, carrosserie et peinture sont aussi offerts pour bateaux, autos et camions."
+    "tagline": "Un atelier complet pour VR et roulottes: réparation, diagnostic, entretien, aménagement et modification. Les services d'esthétique, fibre de verre, carrosserie et peinture sont aussi offerts pour autos et camions."
   },
   "introCard": {
     "icon": "",
     "heading": "Un atelier de VR au service de Gatineau et d’Ottawa",
-    "body": "<strong>Installée à Gatineau depuis 2013, la Clinique du VR accueille les clients de Gatineau et d’Ottawa à son atelier de la rue de Granby.</strong> Nos services de réparation, entretien, toiture, infiltration, freins, essieux et projets sur mesure s’adressent aux VR et roulottes. Nous réalisons aussi des travaux de carrosserie pour autos, camions et camions lourds, ainsi que de finition pour les bateaux selon le mandat. Nous travaillons avec tous les assureurs et sommes le seul atelier partenaire d’Intact Assurance en Outaouais."
+    "body": "<strong>Installée à Gatineau depuis 2013, la Clinique du VR accueille les clients de Gatineau et d’Ottawa à son atelier de la rue de Granby.</strong> Nos services de réparation, entretien, toiture, infiltration, freins, essieux et projets sur mesure s’adressent aux VR et roulottes. Nous réalisons aussi des travaux de carrosserie pour autos, camions et camions lourds. Nous travaillons avec tous les assureurs et sommes le seul atelier partenaire d’Intact Assurance en Outaouais."
   },
   "servicesOverview": {
     "title": "Nos services sous un même toit",
@@ -38,8 +38,8 @@
       {
         "href": "/services/esthetique-polissage-cirage/",
         "icon": "fas fa-wand-magic-sparkles",
-        "label": "Lavage & polissage",
-        "subLabel": "(VR, bateau, auto)"
+        "label": "Polissage et protection",
+        "subLabel": "(VR, auto)"
       },
       {
         "href": "/services/installation-panneaux-solaires/",
@@ -80,7 +80,7 @@
     },
     {
       "heading": "Fibre de verre, carrosserie et finition",
-      "body": "Nous pouvons intervenir sur la fibre de verre, le gelcoat, les fissures, impacts, panneaux, coins endommagés et surfaces à remettre en état, avec travaux de carrosserie, peinture, polissage et lavage selon le besoin."
+      "body": "Nous pouvons intervenir sur la fibre de verre, le gelcoat, les fissures, impacts, panneaux, coins endommagés et surfaces à remettre en état, avec travaux de carrosserie, de peinture et de polissage selon le besoin."
     },
     {
       "heading": "Aménagement et modification sur mesure",
@@ -89,7 +89,7 @@
   ],
   "cta": {
     "heading": "Discutez de votre projet",
-    "subheading": "Réparation, diagnostic, aménagement et entretien pour VR et roulottes. Esthétique, fibre de verre, carrosserie et peinture aussi pour bateaux, autos et camions",
+    "subheading": "Réparation, diagnostic, aménagement et entretien pour VR et roulottes. Esthétique, fibre de verre, carrosserie et peinture aussi pour autos et camions",
     "squareLabel": "Demander une soumission"
   },
   "contactForm": {
@@ -104,6 +104,6 @@
   "contactPanel": {
     "squareLabel": "Réserver en ligne",
     "insuranceText": "Nous travaillons avec tous les assureurs. Clinique du VR est le seul atelier partenaire d'Intact Assurance en Outaouais.",
-    "ctaText": "Parlez-nous de votre projet: réparation, diagnostic, aménagement et entretien pour VR ou roulotte, ou travaux d'esthétique, fibre de verre, carrosserie, peinture, polissage et lavage."
+    "ctaText": "Parlez-nous de votre projet: réparation, diagnostic, aménagement et entretien pour VR ou roulotte, ou travaux d'esthétique, fibre de verre, carrosserie, peinture et polissage."
   }
 }

@@ -446,17 +446,17 @@
       "h1": "Réparation fibre de verre et gelcoat",
       "navLabel": "Fibre de verre & gelcoat",
       "icon": "fas fa-brush",
-      "serviceType": "Réparation de fibre de verre et gelcoat pour VR et bateaux",
-      "seoTitle": "Réparation fibre de verre et gelcoat | VR et bateaux à Gatineau",
-      "seoDescription": "Réparation de fibre de verre et gelcoat pour VR, roulottes, motorisés et bateaux: fissures, impacts, éclats, finition, remise en état et corrections esthétiques.",
+      "serviceType": "Réparation de fibre de verre et gelcoat pour VR et roulottes",
+      "seoTitle": "Réparation fibre de verre et gelcoat | VR et roulottes à Gatineau",
+      "seoDescription": "Réparation de fibre de verre et gelcoat pour VR, roulottes et motorisés: fissures, impacts, éclats, finition, remise en état et corrections esthétiques.",
       "eyebrow": "Fibre de verre, gelcoat et finition",
-      "opening": "Clinique du VR offre la <strong>réparation de fibre de verre et gelcoat</strong> pour les <strong>VR</strong>, <strong>roulottes</strong>, <strong>motorisés</strong> et <strong>bateaux</strong> qui présentent des fissures, impacts, éclats ou dommages de finition.",
+      "opening": "Clinique du VR offre la <strong>réparation de fibre de verre et gelcoat</strong> pour les <strong>VR</strong>, <strong>roulottes</strong> et <strong>motorisés</strong> qui présentent des fissures, impacts, éclats ou dommages de finition.",
       "lead": "Fissures, éclats, impacts, coins abîmés, panneaux endommagés ou finition gelcoat ternie: nous évaluons le dommage, préparons la surface et remettons la pièce en état selon la portée réelle du projet.",
-      "intro": "Le service vise les réparations de fibre de verre et gelcoat sur VR et bateaux, autant pour corriger un dommage visible que pour améliorer la présentation avant la saison, une vente ou une remise à l'eau.",
-      "heroPromise": "L'objectif est de réparer proprement la surface touchée, de protéger le support et d'obtenir une finition cohérente avec le véhicule ou le bateau.",
+      "intro": "Le service vise les réparations de fibre de verre et gelcoat sur VR et roulottes, autant pour corriger un dommage visible que pour améliorer la présentation avant la saison, une vente ou une remise à l'eau.",
+      "heroPromise": "L'objectif est de réparer proprement la surface touchée, de protéger le support et d'obtenir une finition cohérente avec le véhicule.",
       "detailIntro": "La fibre de verre et le gelcoat demandent une préparation sérieuse avant la finition. Une réparation durable commence par la lecture du dommage, le nettoyage, le sablage, la reprise de la zone touchée, puis l'application et la finition adaptées au type de surface.",
       "highlights": [
-        "VR et bateaux",
+        "VR et roulottes",
         "Fissures et impacts",
         "Gelcoat et finition",
         "Remise en état"
@@ -465,14 +465,14 @@
       "included": [
         "Fissures, éclats et impacts sur surfaces en <strong>fibre de verre</strong>",
         "Réparation de panneaux, coins, moulures ou zones abîmées selon l'accès",
-        "Correction de dommages visibles sur VR, roulottes, motorisés et bateaux",
+        "Correction de dommages visibles sur VR, roulottes et motorisés",
         "Préparation, sablage, remplissage et finition de la zone touchée",
         "Réparation ou retouche de <strong>gelcoat</strong> selon la couleur et l'état de la surface",
         "Remise en état esthétique avant la saison, une vente ou une utilisation prolongée"
       ],
       "situationsTitle": "Quand demander ce service",
       "situations": [
-        "Un panneau de VR, de roulotte ou de bateau est fissuré ou écaillé",
+        "Un panneau de VR ou de roulotte est fissuré ou écaillé",
         "Le gelcoat présente des éclats, rayures profondes ou dommages visibles",
         "Une zone a été touchée par un impact ou un frottement",
         "Vous voulez améliorer la présentation avant une vente ou une saison d'utilisation",
@@ -487,15 +487,15 @@
         "Finition, vérification visuelle et recommandations d'entretien"
       ],
       "whyChooseTitle": "Pourquoi choisir Clinique du VR pour la fibre de verre et le gelcoat?",
-      "whyChooseIntro": "Une bonne réparation doit tenir compte du support, de l'exposition aux intempéries, de la finition existante et de l'usage réel du véhicule ou du bateau.",
+      "whyChooseIntro": "Une bonne réparation doit tenir compte du support, de l'exposition aux intempéries, de la finition existante et de l'usage réel du véhicule.",
       "whyChoose": [
         {
           "title": "Approche adaptée au support",
           "text": "Nous évaluons la surface avant d'intervenir pour choisir une réparation proportionnée au dommage."
         },
         {
-          "title": "VR et bateaux",
-          "text": "Nous pouvons travailler sur les surfaces en fibre de verre de VR, roulottes, motorisés et bateaux selon la faisabilité du projet."
+          "title": "VR et roulottes",
+          "text": "Nous pouvons travailler sur les surfaces en fibre de verre de VR, roulottes et motorisés selon la faisabilité du projet."
         },
         {
           "title": "Finition cohérente",
@@ -505,8 +505,8 @@
       "faqTitle": "Questions fréquentes sur la réparation fibre de verre et gelcoat",
       "faqs": [
         {
-          "question": "Réparez-vous la fibre de verre sur les bateaux aussi?",
-          "answer": "Oui. Le service couvre la réparation de fibre de verre et gelcoat pour les VR, roulottes, motorisés et bateaux, selon l'état de la surface et l'accès à la zone."
+          "question": "Quels véhicules pouvez-vous réparer en atelier?",
+          "answer": "Nous réparons la fibre de verre et le gelcoat des VR, des roulottes et des motorisés à Gatineau, selon l'état de la surface et l'accès à la zone."
         },
         {
           "question": "Pouvez-vous réparer une fissure ou un impact local?",
@@ -784,7 +784,7 @@
       "highlights": [],
       "includedTitle": "Ce que le service peut inclure",
       "included": [
-        "Lavage extérieur détaillé du véhicule",
+        "Lavage préparatoire avant correction ou protection du fini",
         "Décontamination légère des surfaces lorsque nécessaire",
         "Polissage pour raviver l'éclat et uniformiser la finition",
         "Cirage protecteur sur les surfaces compatibles",
@@ -862,7 +862,7 @@
         "label": "Demander une soumission"
       },
       "offerings": {
-        "title": "Lavage, correction et protection extérieure",
+        "title": "Préparation, correction et protection extérieure",
         "featured": {
           "title": "Pellicule pare-pierre transparente (PPF)",
           "text": "Ce film transparent aide à protéger les surfaces compatibles des éclats causés par les gravillons et des éraflures légères. Nous évaluons le revêtement et les zones les plus exposées, comme la façade avant, avant de proposer une couverture.",
@@ -885,7 +885,7 @@
             "icon": "fas fa-wand-magic-sparkles"
           },
           {
-            "title": "Lavage détaillé",
+            "title": "Préparation avant traitement",
             "text": "Retirer la saleté accumulée et préparer les surfaces pour mieux voir l’état du fini.",
             "icon": "fas fa-droplet"
           },

@@ -1,13 +1,13 @@
 {
   "metaTitle": "Contact | Clinique du VR à Gatineau",
-  "metaDescription": "Contactez Clinique du VR pour une soumission de réparation, diagnostic, aménagement, modification, fibre de verre, carrosserie, peinture, polissage, lavage, freins ou essieux à Gatineau.",
+  "metaDescription": "Contactez Clinique du VR pour une soumission de réparation, diagnostic, aménagement, modification, fibre de verre, carrosserie, peinture, polissage, freins ou essieux à Gatineau.",
   "breadcrumbs": {
     "home": "Accueil",
     "current": "Contact"
   },
   "formSection": {
     "title": "Contactez-nous",
-    "intro": "Vous pouvez nous joindre pour une réparation, un diagnostic, un aménagement, une modification, une réparation de fibre de verre, un travail de carrosserie, de peinture, de polissage, de lavage, de freins ou d'essieux. Indiquez votre ville, votre province et la possibilité d'amener le véhicule à notre atelier de Gatineau.",
+    "intro": "Vous pouvez nous joindre pour une réparation, un diagnostic, un aménagement, une modification, une réparation de fibre de verre, un travail de carrosserie, de peinture, de polissage, de freins ou d'essieux. Indiquez votre ville, votre province et la possibilité d'amener le véhicule à notre atelier de Gatineau.",
     "unconfiguredNote": "Le formulaire n'est pas disponible pour le moment. En attendant, appelez-nous ou utilisez la réservation en ligne.",
     "fields": {
       "name": "Nom complet *",
@@ -32,7 +32,7 @@
         "Modification / aménagement",
         "Fibre de verre / carrosserie",
         "Carrosserie auto, camion ou camion lourd",
-        "Peinture / lavage",
+        "Peinture",
         "Polissage de finition",
         "Pellicule pare-pierre transparente (PPF)",
         "Pellicule pare-pierre de couleur (PPF)",
@@ -75,7 +75,7 @@
   "seoSections": [
     {
       "heading": "Atelier VR à Gatineau",
-      "body": "Clinique du VR reçoit les VR, roulottes, bateaux et autres véhicules récréatifs à son atelier de Gatineau pour les travaux de réparation, diagnostic, aménagement, modification, fibre de verre, carrosserie, peinture, polissage, lavage, freins et essieux."
+      "body": "Clinique du VR reçoit les VR et les roulottes à son atelier de Gatineau pour les travaux de réparation, diagnostic, aménagement, modification, fibre de verre, carrosserie, peinture, polissage, freins et essieux."
     },
     {
       "heading": "Avant de nous écrire",

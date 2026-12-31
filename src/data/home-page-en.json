@@ -2,14 +2,14 @@
   "metaTitle": "Clinique du VR | RV Repair & Body Shop in Gatineau",
   "metaDescription": "A local Gatineau business since 2013. RV and trailer repair, maintenance and custom builds, plus bodywork for cars, trucks and heavy-duty trucks.",
   "hero": {
-    "logoAlt": "Clinique du VR logo - complete service for RVs, travel trailers and boats",
+    "logoAlt": "Clinique du VR logo - complete service for RVs and travel trailers",
     "title": "Your local RV and body shop in Gatineau",
     "tagline": "RV and trailer repair, maintenance and custom work, plus bodywork for cars, trucks and heavy-duty trucks."
   },
   "introCard": {
     "icon": "",
     "heading": "An RV workshop serving Gatineau and Ottawa",
-    "body": "<strong>Based in Gatineau since 2013, Clinique du VR welcomes customers from Gatineau and Ottawa to its workshop on rue de Granby.</strong> We repair, maintain and customize RVs and travel trailers. We also repair bodywork on cars, trucks and heavy-duty trucks, and take on fiberglass and finishing work for boats, depending on the job."
+    "body": "<strong>Based in Gatineau since 2013, Clinique du VR welcomes customers from Gatineau and Ottawa to its workshop on rue de Granby.</strong> We repair, maintain and customize RVs and travel trailers. We also repair bodywork on cars, trucks and heavy-duty trucks."
   },
   "servicesOverview": {
     "title": "Services under one roof",
@@ -73,12 +73,12 @@
     },
     {
       "heading": "Fiberglass, bodywork and finishing",
-      "body": "We can work on fiberglass, gelcoat, cracks, impacts, panels, damaged corners and tired surfaces, with bodywork, paint, polishing and washing depending on the need."
+      "body": "We can work on fiberglass, gelcoat, cracks, impacts, panels, damaged corners and tired surfaces, with bodywork, paint and polishing depending on the need."
     }
   ],
   "cta": {
     "heading": "Request your free estimate",
-    "subheading": "Repair, diagnostics, custom work, fiberglass, bodywork, paint, polishing, washing, brakes and axles",
+    "subheading": "Repair, diagnostics, custom work, fiberglass, bodywork, paint, polishing, brakes and axles",
     "squareLabel": "Book online"
   },
   "contactForm": {
@@ -87,12 +87,12 @@
     "namePlaceholder": "Your name",
     "emailPlaceholder": "Your email",
     "subjectPlaceholder": "Type of service",
-    "messagePlaceholder": "Describe your RV, trailer, boat or the work needed",
+    "messagePlaceholder": "Describe your RV or trailer and the work needed",
     "submitLabel": "Send"
   },
   "contactPanel": {
     "heading": "Contact Information",
     "squareLabel": "Book online",
-    "ctaText": "Tell us about your project: repair, diagnostics, custom work, fiberglass, bodywork, paint, polishing, washing, brakes or axles."
+    "ctaText": "Tell us about your project: repair, diagnostics, custom work, fiberglass, bodywork, paint, polishing, brakes or axles."
   }
 }

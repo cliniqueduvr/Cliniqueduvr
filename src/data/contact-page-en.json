@@ -1,13 +1,13 @@
 {
   "metaTitle": "Contact | Clinique du VR in Gatineau",
-  "metaDescription": "Contact Clinique du VR for repair, diagnostics, custom work, fiberglass, bodywork, paint, polishing, washing, brakes or axles in Gatineau.",
+  "metaDescription": "Contact Clinique du VR for repair, diagnostics, custom work, fiberglass, bodywork, paint, polishing, brakes or axles in Gatineau.",
   "breadcrumbs": {
     "home": "Home",
     "current": "Contact"
   },
   "formSection": {
     "title": "Contact us",
-    "intro": "You can contact us for repair, diagnostics, custom work, fiberglass repair, bodywork, paint, polishing, washing, brakes or axles. Include your city, province and whether the vehicle can be brought to our Gatineau workshop.",
+    "intro": "You can contact us for repair, diagnostics, custom work, fiberglass repair, bodywork, paint, polishing, brakes or axles. Include your city, province and whether the vehicle can be brought to our Gatineau workshop.",
     "unconfiguredNote": "The form is not available at the moment. In the meantime, call us or book online.",
     "fields": {
       "name": "Full name *",
@@ -32,7 +32,7 @@
         "Custom work / layout",
         "Fiberglass / bodywork",
         "Car, truck or heavy-duty truck bodywork",
-        "Paint / polishing / washing",
+        "Paint / polishing",
         "Brakes / axles",
         "Roof / water intrusion",
         "Parts store"
@@ -71,7 +71,7 @@
   "seoSections": [
     {
       "heading": "RV workshop in Gatineau",
-      "body": "Clinique du VR receives RVs, travel trailers, boats and other recreational vehicles at its Gatineau workshop for repair, diagnostics, custom work, fiberglass, bodywork, paint, polishing, washing, brakes and axles."
+      "body": "Clinique du VR welcomes RVs and travel trailers at its Gatineau workshop for repair, diagnostics, custom work, fiberglass, bodywork, paint, polishing, brakes and axles."
     },
     {
       "heading": "Before you send a message",
