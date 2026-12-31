@@ -40,7 +40,10 @@ const googleAdsConversions = {
   booking: siteSettings.googleAdsConversions?.booking?.trim() || '',
   form: siteSettings.googleAdsConversions?.form?.trim() || ''
 };
-const hasGoogleAds = googleAdsId.length > 0;
+// GA4 is already a destination of the Ads tag. Only route lead events explicitly.
+const gaId = 'G-PLJKXKJVVZ';
+const pixelId = import.meta.env.PUBLIC_META_PIXEL_ID || '';
+const hasGoogleAds = Boolean(googleAdsId || gaId || pixelId);
 ---
 
 <!DOCTYPE html>
@@ -65,122 +68,121 @@ const hasGoogleAds = googleAdsId.length > 0;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={BRAND_IMAGE} />
     {noindex && <meta name="robots" content="noindex, follow" />}
-    {hasGoogleAds && (
-      <script async src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(googleAdsId)}`}></script>
-    )}
     <link rel="preload" as="image" href={siteSettings.brandImage} />
     {hasGoogleAds && (
-      <script is:inline define:vars={{ googleAdsId, googleAdsConversions, squareBookingUrl: siteSettings.squareBookingUrl }}>
+      <script is:inline define:vars={{ googleAdsId, googleAdsConversions, gaId, pixelId, squareBookingUrl: siteSettings.squareBookingUrl }}>
         (() => {
-          const storageKey = 'cliniqueduvr-cookie-consent';
-          let hasConsent = false;
-
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          window.gtag = window.gtag || gtag;
-
-          gtag('consent', 'default', {
-            ad_storage: 'denied',
-            ad_user_data: 'denied',
-            ad_personalization: 'denied',
-            analytics_storage: 'denied',
-            wait_for_update: 500
-          });
-          gtag('js', new Date());
-          gtag('config', googleAdsId);
-
-          function grantConsent() {
-            if (hasConsent) return;
-            hasConsent = true;
-            window.gtag('consent', 'update', {
-              ad_storage: 'granted',
-              ad_user_data: 'granted',
-              ad_personalization: 'granted',
-              analytics_storage: 'granted'
+          let enabled = false;
+          function start() {
+            if (enabled) return;
+            enabled = true;
+            const load = src => {
+              const script = document.createElement('script');
+              script.async = true;
+              script.src = src;
+              document.head.append(script);
+            };
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){ window.dataLayer.push(arguments); }
+            window.gtag = gtag;
+            gtag('consent', 'default', {
+              ad_storage: 'granted', analytics_storage: 'granted',
+              ad_user_data: 'granted', ad_personalization: 'denied'
             });
-          }
+            gtag('js', new Date());
+            if (googleAdsId) gtag('config', googleAdsId);
+            if (googleAdsId || gaId) load('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(googleAdsId || gaId));
+            const meta = /^\d+$/.test(pixelId);
+            if (meta) {
+              const fbq = window.fbq = window._fbq = function() {
+                if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+                else fbq.queue.push(arguments);
+              };
+              fbq.queue = [];
+              fbq.loaded = true;
+              fbq.version = '2.0';
+              load('https://connect.facebook.net/en_US/fbevents.js');
+              fbq('init', pixelId);
+              fbq('track', 'PageView');
+            }
 
-          function trackConversion(type) {
-            if (typeof window.gtag !== 'function') return;
-
-            if (type === 'form') {
+            const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_id', 'gclid', 'gbraid', 'wbraid', 'fbclid'];
+            const params = new URLSearchParams(location.search);
+            const tags = {};
+            for (const key of keys) {
+              const value = params.get(key)?.trim();
+              if (value && /^[\p{L}\p{N} ._~+-]{1,256}$/u.test(value)) tags[key] = value;
+            }
+            let campaign;
+            try {
+              if (Object.keys(tags).length) {
+                campaign = { tags, expires: Date.now() + 1800000 };
+                sessionStorage.setItem('vr-campaign', JSON.stringify(campaign));
+              } else campaign = JSON.parse(sessionStorage.getItem('vr-campaign'));
+              if (campaign && !(campaign.expires > Date.now())) sessionStorage.removeItem('vr-campaign');
+            } catch {}
+            if (campaign?.expires > Date.now()) {
+              setTimeout(() => {
+                try {
+                  const current = JSON.parse(sessionStorage.getItem('vr-campaign'));
+                  if (current?.expires <= Date.now()) sessionStorage.removeItem('vr-campaign');
+                } catch {}
+              }, campaign.expires - Date.now() + 50);
+            }
+            const allowed = () => {
+              try { return localStorage.getItem('vr-consent-v2') !== 'rejected'; }
+              catch { return true; }
+            };
+            document.addEventListener('submit', event => {
+              const form = event.target;
+              if (!allowed() || !form.querySelector('[name="form-name"]') || event.defaultPrevented) return;
+              const path = new URL(form.action).pathname;
+              if (!['/merci/', '/en/thank-you/'].includes(path)) return;
+              for (const key of keys) {
+                const input = form.elements.namedItem(key);
+                if (input) input.value = campaign?.expires > Date.now() ? campaign.tags[key] || '' : '';
+              }
               try {
-                const formConversionKey = 'cliniqueduvr-form-conversion-tracked';
-                if (window.sessionStorage.getItem(formConversionKey) === 'true') return;
-                window.sessionStorage.setItem(formConversionKey, 'true');
-              } catch {
-                if (window.__cliniqueduvrFormConversionTracked) return;
-                window.__cliniqueduvrFormConversionTracked = true;
-              }
-            }
-
-            const label = googleAdsConversions?.[type];
-            window.gtag('event', `${type}_contact`, {
-              event_category: 'engagement',
-              event_label: type
+                sessionStorage.setItem('vr-request', JSON.stringify({ path, at: Date.now() }));
+              } catch {}
             });
-
-            if (label) {
-              window.gtag('event', 'conversion', {
-                send_to: `${googleAdsId}/${label}`
-              });
+            function measure(type) {
+              if (!allowed()) return;
+              gtag('event', type + '_contact', { event_category: 'engagement', event_label: type });
+              const label = googleAdsConversions[type];
+              if (label && googleAdsId) gtag('event', 'conversion', { send_to: googleAdsId + '/' + label });
+              if (type === 'form') {
+                if (gaId) gtag('event', 'generate_lead', { send_to: gaId });
+                if (meta) window.fbq('track', 'Lead');
+              }
             }
-          }
-
-          function installTracking() {
-            if (window.__cliniqueduvrAdsTrackingInstalled) return;
-            window.__cliniqueduvrAdsTrackingInstalled = true;
-            window.cliniqueTrackConversion = trackConversion;
-
-            document.addEventListener('click', (event) => {
-              const target = event.target;
-              if (!(target instanceof Element)) return;
-              const link = target.closest('a[href]');
-              if (!(link instanceof HTMLAnchorElement)) return;
-
-              const href = link.getAttribute('href') || '';
-
-              if (href.startsWith('sms:')) {
-                if (hasConsent) trackConversion('sms');
-                return;
-              }
-
-              if (href.startsWith('tel:')) {
-                trackConversion('phone');
-                return;
-              }
-
-              if (href.startsWith('mailto:')) {
-                trackConversion('email');
-                return;
-              }
-
-              if (href === squareBookingUrl) {
-                trackConversion('booking');
-              }
+            document.addEventListener('click', event => {
+              const href = event.target.closest('a[href]')?.getAttribute('href');
+              if (!href) return;
+              if (href.startsWith('tel:')) measure('phone');
+              else if (href.startsWith('mailto:')) measure('email');
+              else if (href.startsWith('sms:')) measure('sms');
+              else if (href === squareBookingUrl) measure('booking');
             });
-
-            const url = new URL(window.location.href);
-            const isThankYouPage = url.pathname === '/merci/' || url.pathname === '/en/thank-you/';
-
-            if (isThankYouPage) {
-              trackConversion('form');
-            }
+            try {
+              const request = JSON.parse(sessionStorage.getItem('vr-request'));
+              sessionStorage.removeItem('vr-request');
+              if (request?.path === location.pathname && Date.now() - request.at < 120000) measure('form');
+            } catch {}
           }
-
-          installTracking();
-
-          try {
-            if (window.localStorage.getItem(storageKey) === 'accepted') {
-              grantConsent();
-            } else {
-              window.addEventListener('cliniqueduvr:cookie-consent-accepted', grantConsent, { once: true });
+          window.addEventListener('storage', event => {
+            if (event.key !== 'vr-consent-v2') return;
+            if (event.newValue === 'accepted') start();
+            else {
+              try {
+                sessionStorage.removeItem('vr-campaign');
+                sessionStorage.removeItem('vr-request');
+              } catch {}
+              if (enabled) location.reload();
             }
-          } catch {
-            window.addEventListener('cliniqueduvr:cookie-consent-accepted', () => {
-              grantConsent();
-            }, { once: true });
-          }
+          });
+          window.addEventListener('vr-accepted', start, { once: true });
+          try { if (localStorage.getItem('vr-consent-v2') === 'accepted') start(); } catch {}
         })();
       </script>
     )}

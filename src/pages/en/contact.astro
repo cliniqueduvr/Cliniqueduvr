@@ -76,6 +76,15 @@ const schemas = [
             )}
             <form name={formName} action={isFormConfigured ? successUrl : undefined} method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" data-netlify-form>
               <input type="hidden" name="form-name" value={formName} />
+              <input type="hidden" name="utm_source" />
+              <input type="hidden" name="utm_medium" />
+              <input type="hidden" name="utm_campaign" />
+              <input type="hidden" name="utm_content" />
+              <input type="hidden" name="utm_id" />
+              <input type="hidden" name="gclid" />
+              <input type="hidden" name="gbraid" />
+              <input type="hidden" name="wbraid" />
+              <input type="hidden" name="fbclid" />
               <input type="hidden" name="bot-field" />
               <input type="hidden" name="Page" value="Contact EN" />
               <input type="hidden" name="Requested services" data-services-output />

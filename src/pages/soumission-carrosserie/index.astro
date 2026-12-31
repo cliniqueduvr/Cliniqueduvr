@@ -14,6 +14,15 @@ const formName = "soumission-carrosserie";
     <p>Laissez vos coordonnées pour une soumission de carrosserie pour votre auto ou votre camion.</p>
     <form name={formName} method="POST" action="/merci/" class="bodywork-card" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value={formName} />
+      <input type="hidden" name="utm_source" />
+      <input type="hidden" name="utm_medium" />
+      <input type="hidden" name="utm_campaign" />
+      <input type="hidden" name="utm_content" />
+      <input type="hidden" name="utm_id" />
+      <input type="hidden" name="gclid" />
+      <input type="hidden" name="gbraid" />
+      <input type="hidden" name="wbraid" />
+      <input type="hidden" name="fbclid" />
       <input type="hidden" name="subject" value="Nouvelle demande de soumission en carrosserie" />
       <div hidden><label>Site Web<input name="bot-field" tabindex="-1" autocomplete="off" /></label></div>
       <div class="bodywork-names">

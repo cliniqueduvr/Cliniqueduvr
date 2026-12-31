@@ -24,7 +24,7 @@
     },
     {
       "heading": "Témoins, suivi et navigation",
-      "body": "Le site n'utilise pas Google Ads, Google Analytics ni d'autres outils de suivi publicitaire ou analytique. Aucun témoin publicitaire n'est déposé et aucune information de navigation n'est conservée pour profiler l'usager."
+      "body": "Avec votre accord, Google Ads et, si activés, Google Analytics et Meta peuvent utiliser des témoins pour mesurer les visites, les clics de contact et les demandes. Les paramètres de campagne et identifiants de clic sont conservés dans cet onglet pendant 30 minutes au maximum et joints à votre demande via Netlify. Votre choix est enregistré dans ce navigateur. Vous pouvez le modifier dans Gérer les témoins au bas du site. Vous pouvez refuser et envoyer une demande."
     },
     {
       "heading": "Questions",
