@@ -697,6 +697,130 @@
           "answer": "Yes. This service is specifically meant to prioritize the corrections and better understand whether the vehicle deserves a full restoration, a quick sale, or a more gradual upgrade. See our <a href=\"/en/services/buying-selling/\">RV buying and selling page</a> for how we guide that decision."
         }
       ]
+    },
+    {
+      "slug": "rv-bodywork-painting",
+      "alternateSlug": "peinture-vr",
+      "title": "RV bodywork and painting",
+      "h1": "RV bodywork and painting near Ottawa",
+      "navLabel": "RV bodywork and painting",
+      "icon": "fas fa-spray-can",
+      "serviceType": "RV bodywork and painting",
+      "seoTitle": "RV bodywork and painting in Gatineau | Clinique du VR",
+      "seoDescription": "Motorhome painting and trailer bodywork at our Gatineau workshop near Ottawa. Send photos of the damage, paint and stripes for a quote.",
+      "eyebrow": "Gatineau, Quebec",
+      "opening": "Motorhome painting and trailer bodywork at our Gatineau workshop near Ottawa. Send photos of the damage, paint and stripes for a quote.",
+      "lead": "We work on motorhomes, travel trailers and fifth wheels in Gatineau. Please confirm workshop access before driving over from Ottawa.",
+      "intro": "A cracked fiberglass panel needs a different repair from faded paint. We check the substrate before discussing the finish.",
+      "detailIntro": "Tell us the year, make, model and length of your RV. Include a full side view and a close-up of the affected area.",
+      "highlights": [
+        "Motorhomes",
+        "Trailers",
+        "Fifth wheels"
+      ],
+      "includedTitle": "Workshop options",
+      "included": [
+        "Fiberglass and gelcoat repairs before painting",
+        "Full exterior painting and decorative stripe renewal",
+        "Damage assessment for insurance work"
+      ],
+      "situationsTitle": "When to contact us",
+      "situations": [
+        "Cracked side panels or impact damage",
+        "Faded stripes or a planned repaint"
+      ],
+      "processIntro": "We confirm the scope before booking.",
+      "process": [
+        "Send photos and vehicle dimensions",
+        "Arrange a workshop assessment in Gatineau",
+        "Review the proposed repairs and timing"
+      ],
+      "whyChooseTitle": "Planning your visit",
+      "whyChooseIntro": "Our workshop is in Gatineau, Quebec.",
+      "whyChoose": [
+        {
+          "title": "Large vehicles",
+          "text": "Send the overall height and length, including rooftop equipment."
+        },
+        {
+          "title": "Related repairs",
+          "text": "Tell us about any cracks, water intrusion or previous repairs."
+        }
+      ],
+      "faqTitle": "Before your appointment",
+      "faqs": [
+        {
+          "question": "Can you repaint the stripes?",
+          "answer": "Yes. Include a photo of the existing pattern and describe the finish you want."
+        },
+        {
+          "question": "Where do I bring my RV?",
+          "answer": "Our workshop is at 11 rue de Granby, unit 17, Gatineau, Quebec. Confirm timing before travelling."
+        }
+      ]
+    },
+    {
+      "slug": "rv-polishing",
+      "alternateSlug": "esthetique-polissage-cirage",
+      "title": "RV polishing and protection",
+      "h1": "RV polishing and protection near Ottawa",
+      "navLabel": "RV polishing and protection",
+      "icon": "fas fa-wand-magic-sparkles",
+      "serviceType": "RV polishing and protection",
+      "seoTitle": "RV polishing and protection in Gatineau | Clinique du VR",
+      "seoDescription": "Plan winter polishing for your motorhome or trailer in Gatineau near Ottawa. Compare waxing, gelcoat restoration, ceramic coating and paint protection film.",
+      "eyebrow": "Gatineau, Quebec",
+      "opening": "Plan winter polishing for your motorhome or trailer in Gatineau near Ottawa. Compare waxing, gelcoat restoration, ceramic coating and paint protection film.",
+      "lead": "We work on motorhomes, travel trailers and fifth wheels in Gatineau. Please confirm workshop access before driving over from Ottawa.",
+      "intro": "A dull surface may need polishing before a protective coating. We check the condition of the gelcoat first.",
+      "detailIntro": "Tell us the year, make, model and length of your RV. Include a full side view and a close-up of the affected area.",
+      "highlights": [
+        "Motorhomes",
+        "Trailers",
+        "Fifth wheels"
+      ],
+      "includedTitle": "Workshop options",
+      "included": [
+        "Exterior wash or wash and wax for a sound finish",
+        "One-step polishing for mild dullness",
+        "Two-step correction and finishing for deeper marks where appropriate",
+        "Oxidized gelcoat restoration",
+        "Ceramic coating for easier cleaning or paint protection film for exposed areas"
+      ],
+      "situationsTitle": "When to contact us",
+      "situations": [
+        "Chalky gelcoat or fine swirl marks",
+        "Planning winter work before the next travel season"
+      ],
+      "processIntro": "We confirm the scope before booking.",
+      "process": [
+        "Send photos and vehicle dimensions",
+        "Arrange a workshop assessment in Gatineau",
+        "Review the proposed repairs and timing"
+      ],
+      "whyChooseTitle": "Planning your visit",
+      "whyChooseIntro": "Our workshop is in Gatineau, Quebec.",
+      "whyChoose": [
+        {
+          "title": "Large vehicles",
+          "text": "Send the overall height and length, including rooftop equipment."
+        },
+        {
+          "title": "Related repairs",
+          "text": "Tell us about any cracks, water intrusion or previous repairs."
+        }
+      ],
+      "faqTitle": "Before your appointment",
+      "faqs": [
+        {
+          "question": "Will polishing fix cracks?",
+          "answer": "Polishing improves the surface finish. Cracks need a separate repair assessment."
+        },
+        {
+          "question": "Where do I bring my RV?",
+          "answer": "Our workshop is at 11 rue de Granby, unit 17, Gatineau, Quebec. Confirm timing before travelling."
+        }
+      ]
     }
   ]
 }

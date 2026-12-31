@@ -3,13 +3,13 @@
   "metaDescription": "Entreprise locale à Gatineau depuis 2013. Réparation, entretien et aménagement de VR et roulottes, et carrosserie pour autos, camions et camions lourds.",
   "hero": {
     "logoAlt": "Logo Clinique du VR - services VR, roulotte et finition",
-    "title": "Réparation • Diagnostic • Carrosserie • Aménagement • Entretien",
-    "tagline": "Un atelier complet pour VR et roulottes: réparation, diagnostic, entretien, aménagement et modification. Les services d'esthétique, fibre de verre, carrosserie et peinture sont aussi offerts pour autos et camions."
+    "title": "Votre spécialiste en réparation et restauration de VR à Gatineau",
+    "tagline": "Infiltrations, toiture, fibre de verre, peinture et polissage pour motorisés, roulottes et vans aménagées."
   },
   "introCard": {
     "icon": "",
     "heading": "Un atelier de VR au service de Gatineau et d’Ottawa",
-    "body": "<strong>Installée à Gatineau depuis 2013, la Clinique du VR accueille les clients de Gatineau et d’Ottawa à son atelier de la rue de Granby.</strong> Nos services de réparation, entretien, toiture, infiltration, freins, essieux et projets sur mesure s’adressent aux VR et roulottes. Nous réalisons aussi des travaux de carrosserie pour autos, camions et camions lourds. Nous travaillons avec tous les assureurs et sommes le seul atelier partenaire d’Intact Assurance en Outaouais."
+    "body": "<strong>Installée à Gatineau depuis 2013, la Clinique du VR accueille les clients de Gatineau et d’Ottawa à son atelier de la rue de Granby.</strong> Nos services de réparation, entretien, toiture, infiltration, freins, essieux et projets sur mesure s’adressent aux VR et roulottes. Nous réalisons aussi des travaux de carrosserie pour autos, camions et camions lourds. Nous travaillons avec tous les assureurs. Notre atelier de 12 000 pi² est ouvert à l’année et dispose de quatre portes de 14 pieds et d’une chambre à peinture."
   },
   "servicesOverview": {
     "title": "Nos services sous un même toit",
@@ -20,31 +20,41 @@
         "label": "Réparation & diagnostic"
       },
       {
-        "href": "/services/modification-amenagement/",
-        "icon": "fas fa-sliders",
-        "label": "Aménagement & modification"
-      },
-      {
         "href": "/services/reparation-fibre-verre-gelcoat/",
         "icon": "fas fa-layer-group",
         "label": "Fibre de verre & gelcoat"
       },
       {
-        "href": "/services/carrosserie/",
-        "icon": "fas fa-truck",
-        "label": "Carrosserie",
-        "subLabel": "Autos, camions et camions lourds"
+        "href": "/services/peinture-vr/",
+        "label": "Carrosserie & peinture VR",
+        "icon": "fas fa-spray-can"
       },
       {
         "href": "/services/esthetique-polissage-cirage/",
         "icon": "fas fa-wand-magic-sparkles",
-        "label": "Polissage et protection",
+        "label": "Esthétique & polissage VR",
         "subLabel": "(VR, auto)"
       },
       {
         "href": "/services/installation-panneaux-solaires/",
         "icon": "fas fa-solar-panel",
         "label": "Système solaire"
+      },
+      {
+        "href": "/services/entretien/",
+        "label": "Entretien, freins & essieux",
+        "icon": "fas fa-wrench"
+      },
+      {
+        "href": "/services/modification-amenagement/",
+        "icon": "fas fa-sliders",
+        "label": "Aménagement & modification"
+      },
+      {
+        "href": "/services/carrosserie/",
+        "icon": "fas fa-truck",
+        "label": "Carrosserie auto & camion",
+        "subLabel": "Autos, camions et camions lourds"
       }
     ]
   },

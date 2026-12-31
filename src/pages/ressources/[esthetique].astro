@@ -83,7 +83,7 @@ const schemas = [
           <div class="interior-side-card interior-side-card-primary">
             <h3>Demander une soumission</h3>
             <p>À notre atelier de Gatineau, nous évaluons les surfaces des roulottes, VR, autos, camions, camions lourds et camions de travail.</p>
-            <a class="interior-side-button" href="/contact/#formulaire-soumission">Décrire votre projet</a>
+            <a class="interior-side-button" href={`/contact/?service=${guide.slug.includes('ppf') ? 'ppf' : guide.slug.includes('nano') ? 'nano' : 'esthetique-polissage-cirage'}#formulaire-soumission`}>Décrire votre projet</a>
           </div>
           <div class="interior-side-card">
             <h3>À lire aussi</h3>

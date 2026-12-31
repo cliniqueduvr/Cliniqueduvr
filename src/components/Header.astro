@@ -26,11 +26,12 @@ function getAlternatePath(pathname: string, targetLang: 'fr' | 'en') {
   const normalizedPath = pathname.endsWith('/') ? pathname : `${pathname}/`;
 
   const staticFrToEn: Record<string, string> = {
+    '/services/peinture-vr/': '/en/services/rv-bodywork-painting/',
     '/': '/en/',
     '/soumission-carrosserie/': '/en/contact/#formulaire-soumission',
-    '/ressources/nano-ceramique/': '/en/services/auto-truck-bodywork/',
-    '/ressources/polissage-correction-peinture/': '/en/services/auto-truck-bodywork/',
-    '/ressources/pellicule-pare-pierre-ppf/': '/en/services/auto-truck-bodywork/',
+    '/ressources/nano-ceramique/': '/en/services/rv-polishing/',
+    '/ressources/polissage-correction-peinture/': '/en/services/rv-polishing/',
+    '/ressources/pellicule-pare-pierre-ppf/': '/en/services/rv-polishing/',
     '/about/': '/en/about/',
     '/choisir-service/': '/en/choose-service/',
     '/contact/': '/en/contact/',
@@ -108,23 +109,12 @@ const isActivePath = (href: string) => {
   return currentPath === href || currentPath.startsWith(href);
 };
 const frenchServiceOrder = [
-  'reparation',
-  'installation-panneaux-solaires',
-  'carrosserie',
-  'reparation-fibre-verre-gelcoat',
-  'entretien',
-  'esthetique-polissage-cirage',
-  'modification-amenagement',
-  'inspection',
+  'reparation', 'reparation-fibre-verre-gelcoat', 'esthetique-polissage-cirage',
+  'installation-panneaux-solaires', 'entretien', 'inspection', 'modification-amenagement', 'carrosserie'
 ];
 const englishServiceOrder = [
-  'rv-modification-custom-builds',
-  'solar-panel-installation',
-  'repair',
-  'auto-truck-bodywork',
-  'fiberglass-gelcoat-repair',
-  'maintenance',
-  'inspection'
+  'repair', 'fiberglass-gelcoat-repair', 'rv-bodywork-painting', 'rv-polishing',
+  'solar-panel-installation', 'maintenance', 'inspection', 'rv-modification-custom-builds', 'auto-truck-bodywork'
 ];
 const orderedServicePages = isEnglish
   ? [...servicePagesEn.items].sort(
@@ -141,8 +131,8 @@ const serviceMenuItems = orderedServicePages
     active: currentPath === (isEnglish ? `/en/services/${service.slug}/` : `/services/${service.slug}/`)
   }));
 if (!isEnglish) {
-  serviceMenuItems.push({
-    label: 'Peinture de VR et de camions',
+  serviceMenuItems.splice(2, 0, {
+    label: 'Carrosserie et peinture VR',
     href: '/services/peinture-vr/',
     active: currentPath === '/services/peinture-vr/'
   });

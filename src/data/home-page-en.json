@@ -3,13 +3,13 @@
   "metaDescription": "A local Gatineau business since 2013. RV and trailer repair, maintenance and custom builds, plus bodywork for cars, trucks and heavy-duty trucks.",
   "hero": {
     "logoAlt": "Clinique du VR logo - complete service for RVs and travel trailers",
-    "title": "Your local RV and body shop in Gatineau",
-    "tagline": "RV and trailer repair, maintenance and custom work, plus bodywork for cars, trucks and heavy-duty trucks."
+    "title": "RV repair and restoration in Gatineau, near Ottawa",
+    "tagline": "Water leaks, roof repairs, fiberglass, paint and polishing for motorhomes, trailers and camper vans."
   },
   "introCard": {
     "icon": "",
     "heading": "An RV workshop serving Gatineau and Ottawa",
-    "body": "<strong>Based in Gatineau since 2013, Clinique du VR welcomes customers from Gatineau and Ottawa to its workshop on rue de Granby.</strong> We repair, maintain and customize RVs and travel trailers. We also repair bodywork on cars, trucks and heavy-duty trucks."
+    "body": "<strong>Based in Gatineau since 2013, Clinique du VR welcomes customers from Gatineau and Ottawa to its workshop on rue de Granby.</strong> We repair, maintain and customize RVs and travel trailers. We also repair bodywork on cars, trucks and heavy-duty trucks. Our year-round workshop has 12,000 sq. ft., four 14-foot doors and a paint booth."
   },
   "servicesOverview": {
     "title": "Services under one roof",
@@ -20,24 +20,39 @@
         "label": "Repair & diagnostics"
       },
       {
-        "href": "/en/services/rv-modification-custom-builds/",
-        "icon": "fas fa-sliders",
-        "label": "Custom work & layout"
-      },
-      {
         "href": "/en/services/fiberglass-gelcoat-repair/",
         "icon": "fas fa-layer-group",
         "label": "Fiberglass & gelcoat"
       },
       {
-        "href": "/en/services/auto-truck-bodywork/",
-        "icon": "fas fa-truck",
-        "label": "Car & truck bodywork"
+        "href": "/en/services/rv-bodywork-painting/",
+        "label": "RV bodywork & painting",
+        "icon": "fas fa-spray-can"
+      },
+      {
+        "href": "/en/services/rv-polishing/",
+        "label": "RV polishing & protection",
+        "icon": "fas fa-wand-magic-sparkles"
+      },
+      {
+        "href": "/en/services/solar-panel-installation/",
+        "label": "Solar & lithium",
+        "icon": "fas fa-solar-panel"
       },
       {
         "href": "/en/services/maintenance/",
         "icon": "fas fa-wand-magic-sparkles",
         "label": "Maintenance, polishing, brakes & axles"
+      },
+      {
+        "href": "/en/services/rv-modification-custom-builds/",
+        "icon": "fas fa-sliders",
+        "label": "Custom work & layout"
+      },
+      {
+        "href": "/en/services/auto-truck-bodywork/",
+        "icon": "fas fa-truck",
+        "label": "Car & truck bodywork"
       }
     ]
   },
