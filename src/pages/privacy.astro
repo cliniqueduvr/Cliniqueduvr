@@ -45,8 +45,9 @@ const breadcrumbs = buildBreadcrumbSchema([
           <article class="interior-card">
             <h2>{section.heading}</h2>
             {section.heading === 'Questions' ? (
+              <p>La carte interactive charge les tuiles de CARTO uniquement lorsque vous choisissez de l’afficher. Votre navigateur communique alors votre adresse IP à ce fournisseur.</p>
               <p>
-                Pour toute question liée à la confidentialité ou à vos renseignements, écrivez à <a href={`mailto:${siteSettings.email}`}>{siteSettings.email}</a> ou appelez au <a href={`tel:${siteSettings.phone.href}`}>{siteSettings.phone.display}</a>.
+                Pour toute question liée à la confidentialité ou à vos renseignements, écrivez à <a style="text-decoration: underline" href={`mailto:${siteSettings.email}`}>{siteSettings.email}</a> ou appelez au <a style="text-decoration: underline" href={`tel:${siteSettings.phone.href}`}>{siteSettings.phone.display}</a>.
               </p>
             ) : (
               <p>{section.body}</p>

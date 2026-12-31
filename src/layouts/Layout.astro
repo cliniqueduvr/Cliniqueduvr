@@ -1,4 +1,12 @@
 ---
+import lato400 from '@fontsource/lato/files/lato-latin-400-normal.woff2?url';
+import lato700 from '@fontsource/lato/files/lato-latin-700-normal.woff2?url';
+import oswald600 from '@fontsource/oswald/files/oswald-latin-600-normal.woff2?url';
+import oswald700 from '@fontsource/oswald/files/oswald-latin-700-normal.woff2?url';
+import '@fortawesome/fontawesome-free/css/fontawesome.min.css';
+import '@fortawesome/fontawesome-free/css/solid.min.css';
+import '@fortawesome/fontawesome-free/css/brands.min.css';
+import '@fortawesome/fontawesome-free/css/regular.min.css';
 import siteSettings from '../data/site-settings.json';
 import CookieConsent from '../components/CookieConsent.astro';
 
@@ -50,6 +58,13 @@ const hasGoogleAds = Boolean(googleAdsId || gaId || pixelId);
 <html lang={lang}>
   <head>
     <meta charset="UTF-8" />
+    <style is:inline set:html={`@font-face {font-family: 'Oswald'; font-style: normal; font-weight: 600; font-display: optional; src: url('${oswald600}') format('woff2');}`} />
+    <style is:inline set:html={`@font-face {font-family: 'Lato'; font-style: normal; font-weight: 700; font-display: optional; src: url('${lato700}') format('woff2');}`} />
+    <style is:inline set:html={`@font-face {font-family: 'Lato'; font-style: normal; font-weight: 400; font-display: optional; src: url('${lato400}') format('woff2');}`} />
+    <style is:inline set:html={`@font-face {font-family: 'Oswald'; font-style: normal; font-weight: 700; font-display: optional; src: url('${oswald700}') format('woff2');}`} />
+    <link rel="preload" href={oswald700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={lato400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={lato700} as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
@@ -190,10 +205,6 @@ const hasGoogleAds = Boolean(googleAdsId || gaId || pixelId);
         })();
       </script>
     )}
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     {schemas.map((schema) => (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
@@ -201,7 +212,7 @@ const hasGoogleAds = Boolean(googleAdsId || gaId || pixelId);
       :root {
         --brand-navy: #1f3a5f;
         --brand-navy-dark: #17304f;
-        --brand-green: #3a8d2f;
+        --brand-green: #297325;
         --brand-green-dark: #2f7426;
         --brand-gold: #f2d21b;
         --brand-ink: #2b2b2b;
@@ -269,6 +280,7 @@ const hasGoogleAds = Boolean(googleAdsId || gaId || pixelId);
         text-decoration: underline;
       }
 
+      .contact-info strong { color: white; }
       strong {
         color: var(--brand-navy-dark);
         font-weight: 800;

@@ -3,15 +3,15 @@
 > Modification, amenagement, Van Life, solaire, lithium, inspection, entretien et reparation de vehicules recreatifs (VR) a Gatineau et Ottawa.
 
 ## Services
-- [Modification et amenagement de VR](https://www.cliniqueduvr.ca/services/modification-amenagement/)
-- [Solaire et lithium pour VR](https://www.cliniqueduvr.ca/services/installation-panneaux-solaires/)
-- [Inspection de VR](https://www.cliniqueduvr.ca/services/inspection/)
-- [Entretien de VR](https://www.cliniqueduvr.ca/services/entretien/)
-- [Reparation de VR](https://www.cliniqueduvr.ca/services/reparation/)
-- [Vente et achat de VR](https://www.cliniqueduvr.ca/services/vente-achat/)
+- [Modification et amenagement de VR](https://cliniqueduvr.ca/services/modification-amenagement/)
+- [Solaire et lithium pour VR](https://cliniqueduvr.ca/services/installation-panneaux-solaires/)
+- [Inspection de VR](https://cliniqueduvr.ca/services/inspection/)
+- [Entretien de VR](https://cliniqueduvr.ca/services/entretien/)
+- [Reparation de VR](https://cliniqueduvr.ca/services/reparation/)
+- [Vente et achat de VR](https://cliniqueduvr.ca/services/vente-achat/)
 
 ## Ressources
-- [Conversion Van Life](https://www.cliniqueduvr.ca/ressources/van-life/)
+- [Conversion Van Life](https://cliniqueduvr.ca/ressources/van-life/)
 
 ## Contact
 - Telephone: 819-669-8787
@@ -20,6 +20,6 @@
 - RBQ: 5824-9764-01
 
 ## About
-- [A Propos](https://www.cliniqueduvr.ca/about/)
-- [Contact](https://www.cliniqueduvr.ca/contact/)
-- [Realisations](https://www.cliniqueduvr.ca/realisations/)
+- [A Propos](https://cliniqueduvr.ca/about/)
+- [Contact](https://cliniqueduvr.ca/contact/)
+- [Realisations](https://cliniqueduvr.ca/realisations/)

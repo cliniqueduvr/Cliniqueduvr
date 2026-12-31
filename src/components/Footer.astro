@@ -17,7 +17,7 @@ const shouldShowCta = pathname !== '/contact/' && pathname !== '/en/contact/';
 <footer class="footer">
   <div class="container footer-content">
     <div class="footer-col">
-      <img class="footer-brand" src={siteSettings.brandImage} alt={siteSettings.brandName} loading="lazy" decoding="async" />
+      <img class="footer-brand" src={siteSettings.brandImage} width="1000" height="513" alt={siteSettings.brandName} loading="lazy" decoding="async" />
       <p>{isEnglish ? siteSettings.footerDescription.en : siteSettings.footerDescription.fr}</p>
     </div>
     <div class="footer-col">
@@ -56,6 +56,7 @@ const shouldShowCta = pathname !== '/contact/' && pathname !== '/en/contact/';
     </div>
     <div class="footer-col">
       <h4>{isEnglish ? 'Follow Us' : 'Nous Suivre'}</h4>
+      <a href="https://g.page/r/CSFMJ87RTqgREAE/review" target="_blank" rel="noopener">{isEnglish ? 'Review us on Google' : 'Donner un avis sur Google'}</a>
       <a href={siteSettings.facebookUrl} target="_blank" rel="noopener">
         <i class="fab fa-facebook"></i> Facebook
       </a>

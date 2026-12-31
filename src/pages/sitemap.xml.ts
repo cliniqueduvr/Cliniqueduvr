@@ -21,8 +21,8 @@ const refonteLastmod = '2026-07-20';
 const localSiteLastmod = '2026-11-24';
 
 const pageLastmods = new Map<string, string>([
-  ['/', localSiteLastmod],
-  ['/en/', localSiteLastmod],
+  ['/', '2026-12-31'],
+  ['/en/', '2026-12-31'],
   ['/services/', localSiteLastmod],
   ['/services/modification-amenagement/', refonteLastmod],
   ['/services/installation-panneaux-solaires/', refonteLastmod],
@@ -40,8 +40,8 @@ const pageLastmods = new Map<string, string>([
   ['/en/services/fiberglass-gelcoat-repair/', refonteLastmod],
   ['/choisir-service/', refonteLastmod],
   ['/en/choose-service/', refonteLastmod],
-  ['/contact/', localSiteLastmod],
-  ['/en/contact/', localSiteLastmod],
+  ['/contact/', '2026-12-31'],
+  ['/en/contact/', '2026-12-31'],
   ['/privacy/', refonteLastmod],
   ['/faq/', refonteLastmod],
   ['/en/faq/', '2026-04-19'],
@@ -67,7 +67,8 @@ const staticEntries: UrlEntry[] = [
   { path: '/', lastmod: pageLastmods.get('/') ?? defaultLastmod, alternatePaths: ['/en/'] },
   { path: '/about/', lastmod: localSiteLastmod, alternatePaths: ['/en/about/'] },
   { path: '/services/', lastmod: pageLastmods.get('/services/') ?? defaultLastmod, alternatePaths: ['/en/services/'] },
-  { path: '/services/peinture-vr/', lastmod: '2026-12-06' },
+  { path: '/services/peinture-vr/', lastmod: '2026-12-31', alternatePaths: ['/en/services/rv-bodywork-painting/'] },
+  { path: '/soumission-carrosserie/', lastmod: '2026-12-31' },
   { path: '/magasin/', lastmod: '2026-06-14', alternatePaths: ['/en/store/'] },
   { path: '/realisations/', lastmod: defaultLastmod, alternatePaths: ['/en/realisations/'] },
   { path: '/contact/', lastmod: pageLastmods.get('/contact/') ?? defaultLastmod, alternatePaths: ['/en/contact/'] },
@@ -116,13 +117,13 @@ const enToFrAreaSlug = new Map([
 
 const serviceEntries = servicePages.map((service) => ({
   path: `/services/${service.slug}/`,
-  lastmod: pageLastmods.get(`/services/${service.slug}/`) ?? defaultLastmod,
+  lastmod: '2026-12-31',
   alternatePaths: service.alternateSlug && englishServiceSlugs.has(service.alternateSlug) ? [`/en/services/${service.alternateSlug}/`] : []
 }));
 
 const serviceEntriesEn = servicePagesEn.map((service) => ({
   path: `/en/services/${service.slug}/`,
-  lastmod: pageLastmods.get(`/en/services/${service.slug}/`) ?? defaultLastmod,
+  lastmod: '2026-12-31',
   alternatePaths: service.alternateSlug ? [`/services/${service.alternateSlug}/`] : []
 }));
 

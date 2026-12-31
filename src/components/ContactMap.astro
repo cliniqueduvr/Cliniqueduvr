@@ -15,15 +15,11 @@ const popupLabel =
     : `Clinique du VR<br>${siteSettings.address.fr}`;
 ---
 
-<link
-  rel="stylesheet"
-  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-  crossorigin=""
-/>
-
+<a class="directions" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(siteSettings.address.mapQuery)}`}>{lang === 'en' ? 'Directions on Google Maps' : 'Itinéraire sur Google Maps'}</a>
+<button type="button" data-load-map>{lang === 'en' ? 'Show interactive map (CARTO)' : 'Afficher la carte interactive (CARTO)'}</button>
 <div
   class="contact-map"
+  role="region" hidden
   data-contact-map
   data-lat={String(latitude)}
   data-lng={String(longitude)}
@@ -33,54 +29,59 @@ const popupLabel =
   aria-label={title}
 ></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script is:inline>
-  (() => {
-    const mapRoot = document.querySelector('[data-contact-map]');
-    if (!(mapRoot instanceof HTMLElement) || typeof window === 'undefined') return;
+<script>
+  import 'leaflet/dist/leaflet.css';
+  const mapRoot = document.querySelector<HTMLElement>('[data-contact-map]');
+  const trigger = document.querySelector<HTMLButtonElement>('[data-load-map]');
+  if (mapRoot && trigger) {
+    trigger.addEventListener('click', async () => {
+      if (trigger.disabled) return;
+      trigger.disabled = true;
+      try {
+        const L = await import('leaflet');
+        mapRoot.hidden = false;
+        trigger.hidden = true;
+        const lat = Number(mapRoot.dataset.lat);
+        const lng = Number(mapRoot.dataset.lng);
+        const popup = mapRoot.dataset.popup || '';
+        const logo = mapRoot.dataset.logo || '';
 
-    const initMap = () => {
-      const L = window.L;
-      if (!L || mapRoot.dataset.mapReady === 'true') return;
+        const map = L.map(mapRoot, {
+          center: [lat, lng],
+          zoom: 16,
+          scrollWheelZoom: false
+        });
 
-      const lat = Number(mapRoot.dataset.lat);
-      const lng = Number(mapRoot.dataset.lng);
-      const popup = mapRoot.dataset.popup || '';
-      const logo = mapRoot.dataset.logo || '';
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+          maxZoom: 19,
+          subdomains: 'abcd',
+          attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+        }).addTo(map);
 
-      const map = L.map(mapRoot, {
-        center: [lat, lng],
-        zoom: 16,
-        scrollWheelZoom: false
-      });
+        const logoIcon = L.divIcon({
+          className: 'contact-map-marker',
+          html: `<div class="contact-map-marker__pin"><img src="${logo}" alt="Clinique du VR" /></div>`,
+          iconSize: [76, 76],
+          iconAnchor: [38, 68],
+          popupAnchor: [0, -58]
+        });
 
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        maxZoom: 19,
-        subdomains: 'abcd',
-        attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
-      }).addTo(map);
-
-      const logoIcon = L.divIcon({
-        className: 'contact-map-marker',
-        html: `<div class="contact-map-marker__pin"><img src="${logo}" alt="Clinique du VR" /></div>`,
-        iconSize: [76, 76],
-        iconAnchor: [38, 68],
-        popupAnchor: [0, -58]
-      });
-
-      L.marker([lat, lng], { icon: logoIcon }).addTo(map).bindPopup(popup);
-      mapRoot.dataset.mapReady = 'true';
-    };
-
-    if (window.L) {
-      initMap();
-    } else {
-      window.addEventListener('load', initMap, { once: true });
-    }
-  })();
+        L.marker([lat, lng], { icon: logoIcon }).addTo(map).bindPopup(popup);
+        mapRoot.dataset.mapReady = 'true';
+      } catch {
+        trigger.hidden = false;
+        trigger.disabled = false;
+        mapRoot.hidden = true;
+        trigger.textContent = document.documentElement.lang.startsWith('en') ? 'Retry map' : 'Réessayer la carte';
+      }
+    });
+  }
 </script>
 
 <style>
+  .directions { display: inline-block; margin: 1rem; text-decoration: underline; }
+  [data-load-map] { background: #17273d; color: white; border-radius: .6rem; padding: 1rem; cursor: pointer; }
+
   .contact-map {
     width: 100%;
     height: 400px;

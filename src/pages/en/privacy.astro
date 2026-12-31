@@ -41,8 +41,9 @@ const breadcrumbs = buildBreadcrumbSchema([
           <article class="interior-card policy-card">
             <h2>{section.heading}</h2>
             {section.heading === 'Questions' ? (
+              <p>The interactive map loads tiles from CARTO only when you choose to show it. Your browser then shares your IP address with that provider.</p>
               <p>
-                For privacy questions or requests related to your information, email <a href={`mailto:${siteSettings.email}`}>{siteSettings.email}</a> or call <a href={`tel:${siteSettings.phone.href}`}>{siteSettings.phone.display}</a>.
+                For privacy questions or requests related to your information, email <a style="text-decoration: underline" href={`mailto:${siteSettings.email}`}>{siteSettings.email}</a> or call <a style="text-decoration: underline" href={`tel:${siteSettings.phone.href}`}>{siteSettings.phone.display}</a>.
               </p>
             ) : (
               <p>{section.body}</p>

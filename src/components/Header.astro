@@ -203,7 +203,7 @@ const navItems = isEnglish
   <nav class="navbar">
     <div class="container navbar-inner">
       <a href={homeHref} class="logo">
-        <img src={siteSettings.brandImage} alt={isEnglish ? 'Clinique du VR — RV service in Gatineau' : 'Clinique du VR — Service de VR à Gatineau'} />
+        <img src={siteSettings.brandImage} width="1000" height="513" alt={isEnglish ? 'Clinique du VR — RV service in Gatineau' : 'Clinique du VR — Service de VR à Gatineau'} />
       </a>
       <div class="nav-panel" id="site-nav" data-nav-panel>
         <ul class="nav-menu">
@@ -363,6 +363,13 @@ const navItems = isEnglish
       header.removeAttribute('data-menu-open');
       toggle.setAttribute('aria-expanded', 'false');
     };
+
+    header.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeMenu();
+        toggle.focus();
+      }
+    });
 
     toggle.addEventListener('click', () => {
       const isOpen = header.getAttribute('data-menu-open') === 'true';
