@@ -107,12 +107,12 @@ const hasGoogleAds = Boolean(googleAdsId || gaId || pixelId);
               fbq('track', 'PageView');
             }
 
-            const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_id', 'gclid', 'gbraid', 'wbraid', 'fbclid'];
+            const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'gclid', 'gbraid', 'wbraid', 'fbclid'];
             const params = new URLSearchParams(location.search);
             const tags = {};
             for (const key of keys) {
               const value = params.get(key)?.trim();
-              if (value && /^[\p{L}\p{N} ._~+-]{1,256}$/u.test(value)) tags[key] = value;
+              if (value && /^[\p{L}\p{N} ._~+&-]{1,256}$/u.test(value)) tags[key] = value;
             }
             let campaign;
             try {
@@ -623,6 +623,11 @@ const hasGoogleAds = Boolean(googleAdsId || gaId || pixelId);
           padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
         }
 
+        html { scroll-padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+        form :is(input, textarea, select, button) { scroll-margin-bottom: 12px; }
+        body:has(form :is(input, textarea, select, button):focus, .cookie-consent[data-visible='true']) .mobile-action-bar {
+          display: none;
+        }
         .mobile-action-bar {
           position: fixed;
           left: 0;

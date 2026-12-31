@@ -35,7 +35,13 @@
         "Paint / polishing",
         "Brakes / axles",
         "Roof / water intrusion",
-        "Parts store"
+        "Parts store",
+        "Solar / lithium",
+        "RV inspection",
+        "Maintenance",
+        "RV polishing",
+        "Paint protection film (PPF)",
+        "Ceramic coating"
       ],
       "workAddress": "City or vehicle address",
       "vehicleInfo": "Vehicle type, make, model, and year",

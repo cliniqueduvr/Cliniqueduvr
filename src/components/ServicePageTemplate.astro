@@ -13,7 +13,9 @@ const { service, allServices, lang = 'fr' } = Astro.props as Props;
 const { offerings } = service;
 const otherServices = allServices.filter((item) => item.slug !== service.slug && item.slug !== 'vente-achat' && item.slug !== 'buying-selling');
 const isEnglish = lang === 'en';
-const contactHref = isEnglish ? '/en/contact/' : '/contact/';
+const serviceCode = isEnglish ? service.alternateSlug : service.slug;
+const contactHref = (isEnglish ? '/en/contact/' : '/contact/') + '?service=' + encodeURIComponent(serviceCode);
+const quoteHref = contactHref + '#formulaire-soumission';
 const chooseServiceHref = isEnglish ? '/en/choose-service/' : '/choisir-service/';
 const projectsHref = isEnglish ? '/en/realisations/' : '/realisations/';
 const inspectionHref = isEnglish ? '/en/services/inspection/' : '/services/inspection/';
@@ -134,8 +136,8 @@ const fallbackProofContent = isEnglish
         title: 'Why this inspection is often the best first move',
         intro: 'When the source of a leak is still unclear, the most expensive mistake is usually waiting or booking the wrong type of work first.',
         stats: [
-          { value: '$49.99', label: 'Workshop inspection' },
-          { value: '$149.99', label: 'Mobile inspection within 40 km' },
+          { value: 'Visual check', label: 'Free at our Gatineau workshop' },
+          { value: 'Walk in', label: 'During workshop hours' },
           { value: 'Moisture meter', label: 'Included to support visual findings' }
         ],
         points: [
@@ -258,6 +260,7 @@ const showProofSection = isEnglish || !['entretien', 'reparation'].includes(serv
       <div class="hero-copy">
         <p class="eyebrow">{service.eyebrow}</p>
         <h1>{service.h1}</h1>
+        <a class="hero-link" href={quoteHref}>{isEnglish ? 'Request a quote' : 'Demander une soumission'}</a>
         <p class="opening" set:html={service.opening} />
         <p class="lead" set:html={service.lead} />
         {service.intro && <p class="intro" set:html={service.intro} />}
@@ -277,7 +280,7 @@ const showProofSection = isEnglish || !['entretien', 'reparation'].includes(serv
         </div>
         <h2>{service.contact?.title ?? (isEnglish ? 'Need a practical starting point?' : 'Besoin d’un point de départ clair?')}</h2>
         <p>{service.contact?.copy ?? serviceGuidanceCopy}</p>
-        <a class="hero-link" href={service.contact ? `${contactHref}#formulaire-soumission` : contactHref}>{service.contact?.label ?? (isEnglish ? 'Talk to us about your RV' : 'Parler de votre VR')}</a>
+        <a class="hero-link" href={quoteHref}>{service.contact?.label ?? (isEnglish ? 'Talk to us about your RV' : 'Parler de votre VR')}</a>
       </aside>
     </div>
   </section>

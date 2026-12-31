@@ -3,7 +3,7 @@ import { esthetiqueGuidePath, esthetiqueGuides } from '../data/esthetique-guides
 import siteSettings from '../data/site-settings.json';
 import servicePagesFr from '../data/service-pages.json';
 import servicePagesEn from '../data/service-pages-en.json';
-import { localAreaPagesFr, localAreaPagesEn } from '../data/local-area-pages';
+
 
 export interface Props {
   lang?: 'fr' | 'en';
@@ -15,10 +15,12 @@ const currentPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${A
 const frToEnServiceSlug = new Map(servicePagesFr.items.map((service) => [service.slug, service.alternateSlug]));
 const enToFrServiceSlug = new Map(servicePagesEn.items.map((service) => [service.slug, service.alternateSlug]));
 const englishServiceSlugs = new Set(servicePagesEn.items.map((service) => service.slug));
-const frAreaToEnSlug = new Map(localAreaPagesEn.map((page) => [page.area, page.slug]));
-const enAreaToFrSlug = new Map(localAreaPagesFr.map((page) => [page.area, page.slug]));
-const frToEnAreaSlug = new Map(localAreaPagesFr.map((page) => [page.slug, frAreaToEnSlug.get(page.area)]));
-const enToFrAreaSlug = new Map(localAreaPagesEn.map((page) => [page.slug, enAreaToFrSlug.get(page.area)]));
+const frToEnAreaSlug = new Map([
+  ['fuite-eau-vr-gatineau', 'rv-water-leak-gatineau'],
+  ['entretien-vr-gatineau', 'rv-maintenance-gatineau'],
+  ['reparation-vr-ottawa', 'rv-repair-ottawa']
+]);
+const enToFrAreaSlug = new Map(Array.from(frToEnAreaSlug, ([fr, en]) => [en, fr]));
 
 function getAlternatePath(pathname: string, targetLang: 'fr' | 'en') {
   const normalizedPath = pathname.endsWith('/') ? pathname : `${pathname}/`;
@@ -332,6 +334,21 @@ const navItems = isEnglish
     </div>
   </nav>
 </header>
+<aside id="winter-hours" hidden>
+  <span data-reopening>{isEnglish ? 'Our Gatineau workshop reopens January 4, 2027. ' : 'Réouverture de l’atelier de Gatineau le 4 janvier 2027. '}</span>
+  {isEnglish ? 'Closed January 17–20, 2027 inclusive. We respond during workshop hours.' : 'Fermeture du 17 au 20 janvier 2027 inclus. Nous répondons pendant les heures d’ouverture.'}
+</aside>
+<script is:inline>
+  (() => {
+    const notice = document.getElementById('winter-hours');
+    const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Toronto' }).format(new Date());
+    notice.hidden = today < '2026-12-31' || today > '2027-01-20';
+    notice.querySelector('[data-reopening]').hidden = today >= '2027-01-04';
+  })();
+</script>
+<style>
+  #winter-hours { padding: .6rem 1rem; text-align: center; background: #fff4cd; color: #17273d; font-weight: 700; }
+</style>
 
 <script is:inline>
   (() => {

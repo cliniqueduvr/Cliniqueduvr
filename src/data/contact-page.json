@@ -39,7 +39,10 @@
         "Traitement nano céramique",
         "Freins / essieux",
         "Toiture / infiltration",
-        "Magasin de pièces"
+        "Magasin de pièces",
+        "Solaire / lithium",
+        "Inspection VR",
+        "Entretien"
       ],
       "workAddress": "Ville ou adresse du véhicule",
       "vehicleInfo": "Type, marque, modèle et année du véhicule",

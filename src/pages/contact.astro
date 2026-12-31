@@ -75,14 +75,14 @@ const schemas = [
             </div>
           </section>
 
-          <section class="interior-card bodywork-callout" id="formulaire-soumission" aria-labelledby="bodywork-contact-title">
+          <section class="interior-card bodywork-callout" id="carrosserie-auto" aria-labelledby="bodywork-contact-title">
             <h2 id="bodywork-contact-title">Carrosserie auto et camion</h2>
             <p>Envoyez vos coordonnées pour une soumission de carrosserie.</p>
             <a class="bodywork-link" href="/soumission-carrosserie/">Soumission en carrosserie</a>
           </section>
 
           <section class="interior-card" id="formulaire-general">
-            <h2>{contactPage.formSection.title}</h2>
+            <h2 id="formulaire-soumission">{contactPage.formSection.title}</h2>
             {!isFormConfigured && (
               <p class="intro-copy">{contactPage.formSection.unconfiguredNote}</p>
             )}
@@ -92,6 +92,7 @@ const schemas = [
               <input type="hidden" name="utm_medium" />
               <input type="hidden" name="utm_campaign" />
               <input type="hidden" name="utm_content" />
+              <input type="hidden" name="utm_term" />
               <input type="hidden" name="utm_id" />
               <input type="hidden" name="gclid" />
               <input type="hidden" name="gbraid" />
@@ -162,6 +163,10 @@ const schemas = [
               <div class="form-group">
                 <label for="vehicle-info">{contactPage.formSection.fields.vehicleInfo}</label>
                 <input type="text" id="vehicle-info" name="Type, marque, modèle et année du véhicule" />
+              </div>
+              <div class="form-group">
+                <label for="length">Longueur du véhicule (facultatif, préciser l’unité)</label>
+                <input type="text" id="length" name="Longueur du véhicule" maxlength="35" />
               </div>
               <div class="form-group">
                 <label for="timeline">{contactPage.formSection.fields.timeline}</label>
@@ -257,9 +262,11 @@ const schemas = [
 </Layout>
 
 <script>
+  import { configureQuote } from '../lib/quote';
   const form = document.querySelector('form[data-netlify-form][name="contact-fr-v2"]');
 
   if (form instanceof HTMLFormElement) {
+    configureQuote(form);
     const syncFields = () => {
       const servicesOutput = form.querySelector('[data-services-output]');
       const selectedServices = Array.from(form.querySelectorAll('[data-service-option]:checked'))
@@ -285,7 +292,7 @@ const schemas = [
     border: 1px solid #e8ca58;
     scroll-margin-top: 7rem;
   }
-  #formulaire-general { scroll-margin-top: 7rem; }
+  #formulaire-general, #formulaire-soumission { scroll-margin-top: 7rem; }
   .bodywork-callout p { margin-bottom: .85rem; }
   .bodywork-link {
     display: inline-flex;
