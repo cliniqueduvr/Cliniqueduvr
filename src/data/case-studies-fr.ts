@@ -19,7 +19,7 @@ export const caseStudiesFr = [
     location: 'Gatineau',
     eyebrow: "Inspection générale de VR",
     h1: "Inspection de VR à Gatineau: défauts observés et signes d'infiltration",
-    lead: "Cette page sert de dossier d'inspection générale quand plusieurs défauts visibles doivent être documentés avant de décider si la bonne suite est un entretien, une reprise d'étanchéité ou une réparation.",
+    lead: "Quand plusieurs défauts sont visibles sur un VR, une inspection aide à déterminer si un entretien suffit ou si des travaux d’étanchéité ou de réparation sont nécessaires.",
     intro: "Dans une inspection de VR, on ne cherche pas seulement une fuite confirmée. On documente aussi les indices visibles: joints fatigués, zones de toiture à surveiller, traces d'eau, matériaux touchés ou points faibles qui méritent une prochaine étape claire.",
     highlights: [
       'Photos de défauts observés',
@@ -55,8 +55,8 @@ export const caseStudiesFr = [
     ],
     valueCards: [
       {
-        title: "Pourquoi cette page compte",
-        text: "Une page d'inspection générale permet de regrouper plusieurs défauts observés sans créer une page différente pour chaque photo."
+        title: "Quelles photos envoyer ?",
+        text: "Pour chaque défaut, prenez une photo d’ensemble pour situer la zone sur le VR, puis un gros plan pour montrer les détails."
       },
       {
         title: 'Service lié',

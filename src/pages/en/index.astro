@@ -36,6 +36,7 @@ const meta = {
       <div class="hero-content">
         <img class="hero-logo" src={siteSettings.brandImage} alt={homePage.hero.logoAlt} />
         <h1>{homePage.hero.title}</h1>
+        <a class="inspection-offer" href="/en/services/inspection/">Free visual RV inspection at our Gatineau workshop. No appointment needed.</a>
         <p class="hero-tagline">{homePage.hero.tagline}</p>
       </div>
     </section>
@@ -145,6 +146,19 @@ const meta = {
 </Layout>
 
 <style>
+  .inspection-offer {
+    display: inline-block;
+    max-width: min(44ch, calc(100% - 2rem));
+    padding: .65rem 1rem;
+    margin: .4rem auto .8rem;
+    background: #e0f7e8;
+    color: #103d30;
+    border-radius: .65rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-decoration: underline;
+    text-underline-offset: .18em;
+  }
   .hero { min-height: 560px; display: flex; align-items: center; justify-content: center; text-align: center; color: white; background: radial-gradient(circle at top left, rgba(242, 210, 27, 0.16), transparent 28%), linear-gradient(135deg, var(--brand-navy-dark) 0%, #1f476d 62%, #214f33 100%); padding: 4.25rem 1.5rem 3.5rem; }
   .hero-logo { width: min(760px, 88vw); height: auto; display: block; margin: 0 auto 2rem; border-radius: 24px; filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.25)); }
   .hero-content { width: min(1120px, 100%); }

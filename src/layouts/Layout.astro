@@ -140,6 +140,11 @@ const hasGoogleAds = googleAdsId.length > 0;
 
               const href = link.getAttribute('href') || '';
 
+              if (href.startsWith('sms:')) {
+                if (hasConsent) trackConversion('sms');
+                return;
+              }
+
               if (href.startsWith('tel:')) {
                 trackConversion('phone');
                 return;
@@ -627,7 +632,9 @@ const hasGoogleAds = googleAdsId.length > 0;
         }
 
         .mobile-action {
-          min-height: 46px;
+          min-height: 52px;
+          gap: 0.4rem;
+          font-weight: 700;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -640,7 +647,7 @@ const hasGoogleAds = googleAdsId.length > 0;
         }
 
         .mobile-action-email {
-          background: #cb5a46;
+          background: #ab4131;
         }
 
         .mobile-action-sms {
@@ -649,6 +656,7 @@ const hasGoogleAds = googleAdsId.length > 0;
 
         .mobile-action-phone {
           background: #5fcf83;
+          color: #102940;
         }
 
         .interior-hero {
@@ -738,21 +746,21 @@ const hasGoogleAds = googleAdsId.length > 0;
         href={`mailto:${siteSettings.email}`}
         aria-label={isEnglish ? 'Send an email' : 'Envoyer un courriel'}
       >
-        <i class="fas fa-envelope" aria-hidden="true"></i>
+        <i class="fas fa-envelope" aria-hidden="true"></i> {isEnglish ? 'Email' : 'Courriel'}
       </a>
       <a
         class="mobile-action mobile-action-sms"
         href={`sms:${siteSettings.sms.href}`}
         aria-label={isEnglish ? 'Send a text message' : 'Envoyer un message texte'}
       >
-        <i class="fas fa-comment-dots" aria-hidden="true"></i>
+        <i class="fas fa-comment-dots" aria-hidden="true"></i> {isEnglish ? 'Text' : 'Texto'}
       </a>
       <a
         class="mobile-action mobile-action-phone"
         href={`tel:${siteSettings.phone.href}`}
         aria-label={isEnglish ? 'Call now' : 'Appeler maintenant'}
       >
-        <i class="fas fa-phone" aria-hidden="true"></i>
+        <i class="fas fa-phone" aria-hidden="true"></i> {isEnglish ? 'Call' : 'Appeler'}
       </a>
     </div>
   </body>

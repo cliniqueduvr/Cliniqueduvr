@@ -39,6 +39,7 @@ const heroPillLabels = homePage.hero.title.split(' • ');
         <img class="hero-logo" src={siteSettings.brandImage} alt={homePage.hero.logoAlt} />
         <p class="hero-eyebrow">Clinique du VR</p>
         <h1>Votre atelier local de VR et de carrosserie à Gatineau</h1>
+        <a class="inspection-offer" href="/services/inspection/">Inspection visuelle gratuite de votre VR en atelier, sans rendez-vous.</a>
         <div class="hero-pill-row" aria-label={homePage.hero.title}>
           {heroPillLabels.map((label) => (
             <span>{label}</span>
@@ -166,6 +167,19 @@ const heroPillLabels = homePage.hero.title.split(' • ');
 </Layout>
 
 <style>
+  .inspection-offer {
+    display: inline-block;
+    max-width: min(44ch, calc(100% - 2rem));
+    padding: .65rem 1rem;
+    margin: .4rem auto .8rem;
+    background: #e0f7e8;
+    color: #103d30;
+    border-radius: .65rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-decoration: underline;
+    text-underline-offset: .18em;
+  }
   .hero {
     min-height: 500px;
     display: flex;

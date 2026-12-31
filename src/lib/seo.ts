@@ -95,7 +95,7 @@ export function buildLocalBusinessSchema({
       streetAddress: '11 rue de Granby, Unité 17',
       addressLocality: 'Gatineau',
       addressRegion: 'QC',
-      postalCode: 'J8T 8R7',
+      postalCode: 'J8R 3X5',
       addressCountry: 'CA'
     },
     geo: {
