@@ -7,10 +7,13 @@ interface Props {
 }
 
 const { study } = Astro.props as Props;
-const mediaGallery = study.photoGallery ?? [];
-const showGalleryMode = mediaGallery.length > 0;
-const placeholderCount = Math.max(0, 3 - mediaGallery.length);
-const galleryPlaceholders = Array.from({ length: placeholderCount });
+const photos = study.photoGallery ?? (study.beforeImage ? [{
+  image: study.beforeImage,
+  alt: study.beforeImageAlt ?? study.h1,
+  label: study.beforeSlotLabel ?? 'Avant les travaux',
+  title: study.beforeMediaTitle ?? study.h1,
+  text: study.beforeMediaBody ?? ''
+}] : []);
 ---
 
 <main>
@@ -66,88 +69,26 @@ const galleryPlaceholders = Array.from({ length: placeholderCount });
           </ul>
         </section>
 
-        <section class="content-card photo-placeholder-card">
-          <div class="photo-placeholder-head">
-            <div class="photo-placeholder-heading">
-              <p class="placeholder-eyebrow">Bloc photo prévu</p>
-              <h2>{study.photoSectionTitle ?? 'Avant / après à venir'}</h2>
-            </div>
-          </div>
-          <p class="section-copy photo-placeholder-intro">Cet espace est prêt pour recevoir de vraies photos du cas dès qu'elles seront disponibles.</p>
-          {showGalleryMode ? (
-            <div class="photo-placeholder-grid photo-gallery-grid">
-              {mediaGallery.map((item) => (
-                <article class="photo-placeholder">
+        {photos.length > 0 && (
+          <section class="content-card photo-placeholder-card">
+            <h2>{study.photoSectionTitle ?? 'État avant les travaux'}</h2>
+            <div class="photo-placeholder-grid">
+              {photos.map((item) => (
+                <figure class="photo-placeholder">
                   <span class="photo-placeholder-label">{item.label}</span>
                   <div class="photo-placeholder-frame photo-placeholder-frame-media">
-                    <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
-                    <div class="photo-placeholder-caption">
-                      <strong>{item.title}</strong>
-                      <p>{item.text}</p>
-                    </div>
+                    <img src={item.image} alt={item.alt} width={item.image.includes('/Inspection-vr/') ? 900 : 1400}
+                      height={item.image.includes('/Inspection-vr/') ? 1955 : 1866} loading="lazy" decoding="async" />
                   </div>
-                </article>
-              ))}
-              {galleryPlaceholders.map(() => (
-                <article class="photo-placeholder">
-                  <span class="photo-placeholder-label">Autre observation</span>
-                  <div class="photo-placeholder-frame photo-placeholder-frame-media photo-placeholder-frame-empty">
-                    <div class="photo-placeholder-empty-visual">
-                      <i class="fas fa-camera-retro"></i>
-                    </div>
-                    <div class="photo-placeholder-caption">
-                      <strong>{study.galleryPlaceholderTitle ?? 'Autre photo à venir'}</strong>
-                      <p>{study.galleryPlaceholderBody ?? "D'autres défauts observés pourront être ajoutés plus tard dans cette inspection."}</p>
-                    </div>
-                  </div>
-                </article>
+                  <figcaption class="photo-placeholder-caption">
+                    <strong>{item.title}</strong>
+                    <p>{item.text}</p>
+                  </figcaption>
+                </figure>
               ))}
             </div>
-          ) : (
-            <div class="photo-placeholder-grid">
-              <article class="photo-placeholder">
-                <span class="photo-placeholder-label">{study.beforeSlotLabel ?? 'Avant'}</span>
-                {study.beforeImage ? (
-                  <div class="photo-placeholder-frame photo-placeholder-frame-media">
-                    <img src={study.beforeImage} alt={study.beforeImageAlt ?? 'Photo avant du cas réel'} loading="lazy" decoding="async" />
-                    <div class="photo-placeholder-caption">
-                      <strong>{study.beforeMediaTitle ?? 'Photo avant disponible'}</strong>
-                      <p>{study.beforeMediaBody ?? "Vue réelle utilisée pour montrer l'état observé avant l'intervention complète."}</p>
-                    </div>
-                  </div>
-                ) : study.beforeVideo ? (
-                  <div class="photo-placeholder-frame photo-placeholder-frame-media">
-                    <video controls playsinline preload="metadata">
-                      <source src={study.beforeVideo} type="video/quicktime" />
-                    </video>
-                    <div class="photo-placeholder-caption">
-                      <strong>{study.beforeVideoLabel ?? 'Média avant disponible'}</strong>
-                      <p>Version vidéo utilisée en attendant une image fixe du problème observé.</p>
-                    </div>
-                  </div>
-                ) : (
-                  <div class="photo-placeholder-frame">
-                    <i class="fas fa-camera"></i>
-                    <strong>Photo avant à venir</strong>
-                    <p>Vue du problème observé, de la zone touchée ou des signes visibles.</p>
-                  </div>
-                )}
-              </article>
-              <article class="photo-placeholder">
-                <span class="photo-placeholder-label">{study.afterSlotLabel ?? 'Après'}</span>
-                <div class="photo-placeholder-frame photo-placeholder-frame-media photo-placeholder-frame-empty">
-                  <div class="photo-placeholder-empty-visual">
-                    <i class="fas fa-camera-retro"></i>
-                  </div>
-                  <div class="photo-placeholder-caption">
-                    <strong>{study.afterPlaceholderTitle ?? 'Photo après à venir'}</strong>
-                    <p>{study.afterPlaceholderBody ?? 'Vue du résultat, de la remise en état ou de la protection retrouvée.'}</p>
-                  </div>
-                </div>
-              </article>
-            </div>
-          )}
-        </section>
+          </section>
+        )}
 
         <section class="content-card">
           <h2>{study.resultTitle}</h2>
@@ -395,6 +336,7 @@ const galleryPlaceholders = Array.from({ length: placeholderCount });
     margin: 0 0 1.25rem;
   }
 
+  .photo-placeholder-grid > :only-child { grid-column: 1 / -1; margin: 0; }
   .photo-placeholder-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -445,6 +387,7 @@ const galleryPlaceholders = Array.from({ length: placeholderCount });
 
   .photo-placeholder-frame-media img {
     width: 100%;
+    height: auto;
     border-radius: 16px;
     aspect-ratio: 4 / 5;
     object-fit: cover;

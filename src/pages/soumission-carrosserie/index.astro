@@ -11,7 +11,7 @@ const formName = "soumission-carrosserie";
   <main class="bodywork">
     <p class="bodywork-kicker">Atelier de Gatineau</p>
     <h1>Soumission de carrosserie</h1>
-    <p>Laissez vos coordonnées pour une soumission de carrosserie pour votre auto ou votre camion.</p>
+    <p>Laissez vos coordonnées pour que l’atelier puisse vous rappeler au sujet de votre auto ou de votre camion. Pour joindre des photos dès maintenant, utilisez le <a style="text-decoration: underline" href="/contact/?service=carrosserie#formulaire-general">formulaire détaillé</a>.</p>
     <form name={formName} method="POST" action="/merci/" class="bodywork-card" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value={formName} />
       <input type="hidden" name="utm_source" />
@@ -36,6 +36,7 @@ const formName = "soumission-carrosserie";
           autocapitalize="characters" spellcheck="false" aria-describedby="vin-help" />
       </label>
       <small id="vin-help">Le NIV peut accélérer le traitement de votre demande. Il compte 17 caractères et se trouve au bas du pare-brise, côté conducteur, ou sur votre certificat d’immatriculation.</small>
+      <label>Dommages à évaluer (facultatif)<input name="dommages" maxlength="300" placeholder="Ex. aile avant droite cabossée" /></label>
       <button type="submit">Envoyer ma demande</button>
     </form>
   </main>

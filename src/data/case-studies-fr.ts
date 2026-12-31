@@ -7,7 +7,7 @@ export const caseStudiesFr = [
         label: 'Défaut observé',
         image: '/images/realisations/Inspection-vr/infiltration.webp',
         alt: "Photo d'inspection montrant une infiltration de toiture sur un VR à Gatineau",
-        title: "Photo d'inspection disponible",
+        title: "Indice d’infiltration",
         text: "Image utilisée pour documenter un défaut visible pendant une inspection d'infiltration."
       }
     ],
@@ -126,7 +126,7 @@ export const caseStudiesFr = [
     photoSectionTitle: "Photo du dommage observé",
     beforeSlotLabel: 'Mur touché',
     afterSlotLabel: 'Après travaux',
-    beforeMediaTitle: "Photo du mur touché disponible",
+    beforeMediaTitle: "Dommages au mur du VR",
     beforeMediaBody: "Image réelle montrant une zone de mur affectée par une infiltration d'eau avant la remise en état.",
     title: 'Réparation intérieure après infiltration sur un VR à Ottawa',
     metaTitle: "Cas réel: réparation intérieure de VR après infiltration à Ottawa | Clinique du VR",

@@ -67,25 +67,25 @@ const breadcrumbs = buildBreadcrumbSchema([
               <div class="project-photo-placeholder-copy">
                 <p class="placeholder-eyebrow">Photos réelles disponibles</p>
                 <h3>Observations et cas réels</h3>
-                <p>Voici deux visuels déjà disponibles: une photo d'inspection d'infiltration et une photo avant changement de membrane. D'autres images pourront s'ajouter ensuite.</p>
+                <p>Ces trois photos montrent une inspection de toiture, l’état d’une membrane avant son remplacement et un mur touché par une infiltration.</p>
               </div>
               <div class="project-photo-placeholder-grid">
                 <a class="project-photo-box project-photo-box-media project-photo-link" href="/realisations/infiltration-toiture-vr-gatineau/">
-                  <img src="/images/realisations/Inspection-vr/infiltration.webp" alt="Photo d'inspection montrant une infiltration sur un VR" loading="lazy" decoding="async" />
+                  <img width="900" height="1955" src="/images/realisations/Inspection-vr/infiltration.webp" alt="Photo d'inspection montrant une infiltration sur un VR" loading="lazy" decoding="async" />
                   <figcaption>
                     <strong>Inspection d'infiltration</strong>
                     <span>Photo d'observation utilisée pendant un dossier d'inspection.</span>
                   </figcaption>
                 </a>
                 <a class="project-photo-box project-photo-box-media project-photo-link" href="/realisations/changement-membrane-vr-gatineau/">
-                  <img src="/images/realisations/changement-membrane-vr-gatineau/avant.webp" alt="Photo avant changement de membrane de toiture sur un VR" loading="lazy" decoding="async" />
+                  <img width="1400" height="1866" src="/images/realisations/changement-membrane-vr-gatineau/avant.webp" alt="Photo avant changement de membrane de toiture sur un VR" loading="lazy" decoding="async" />
                   <figcaption>
                     <strong>Avant changement de membrane</strong>
                     <span>Photo avant travaux sur un dossier de membrane de toiture.</span>
                   </figcaption>
                 </a>
                 <a class="project-photo-box project-photo-box-media project-photo-link" href="/realisations/reparation-interieure-vr-apres-infiltration-ottawa/">
-                  <img src="/images/realisations/infiltration-eau-mur/infiltration-eau.webp" alt="Photo d'infiltration d'eau dans un mur de VR" loading="lazy" decoding="async" />
+                  <img width="1400" height="1866" src="/images/realisations/infiltration-eau-mur/infiltration-eau.webp" alt="Photo d'infiltration d'eau dans un mur de VR" loading="lazy" decoding="async" />
                   <figcaption>
                     <strong>Infiltration d'eau dans un mur</strong>
                     <span>Photo réelle d'un dommage intérieur visible avant intervention.</span>
@@ -351,6 +351,7 @@ const breadcrumbs = buildBreadcrumbSchema([
 
   .project-photo-box-media img {
     width: 100%;
+    height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
     border-radius: 14px;
